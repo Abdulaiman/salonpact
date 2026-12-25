@@ -3,6 +3,7 @@
 **Unbiased Art Contest Voting + Real-Room Wall, Spotlight Fade & Wheelchair Sightline Blueprint — Powered by AWS Amplify Gen 3 & Managed PostgreSQL 17**
 
 > **AWS "Amplify Your Ideas" Hackathon Submission** • Category: `#personal-expression`  
+> **Live AWS Amplify Gen 3 Preview URL:** https://preview-lrtl--salonpact.amplify.app  
 > **Agentic Development Proof:** Built with the official [AWS Agent Toolkit `aws-amplify` skill (v3)](docs/agent-toolkit-proof.md)
 
 ---
