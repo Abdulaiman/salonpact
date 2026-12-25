@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg-p20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13294B"/>
+      <stop offset="100%" stop-color="#3A608F"/>
+    </linearGradient>
+    <linearGradient id="sky-p20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A608F"/>
+      <stop offset="62%" stop-color="#EAE4D7"/>
+      <stop offset="100%" stop-color="#13294B"/>
+    </linearGradient>
+    <radialGradient id="glowrad-p20" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#3A608F" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#13294B" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#14100E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-p20">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#EAE4D7" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="400" height="500" fill="#13294B"/><g>
+          <g transform="translate(0,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(68,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(136,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(204,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(272,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(340,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(408,28)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(34,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(102,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(170,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(238,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(306,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(374,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(442,82)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(0,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(68,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(136,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(204,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(272,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(340,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(408,136)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(34,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(102,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(170,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(238,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(306,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(374,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(442,190)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(0,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(68,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(136,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(204,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(272,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(340,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(408,244)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(34,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(102,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(170,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(238,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(306,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(374,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(442,298)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(0,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(68,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(136,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(204,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(272,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(340,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(408,352)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(34,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(102,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(170,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(238,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(306,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(374,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(442,406)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(0,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(68,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(136,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(204,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(272,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(340,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(408,460)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(34,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(102,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(170,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(238,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(306,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(374,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g>
+          <g transform="translate(442,514)">
+            <circle r="34" fill="#13294B" stroke="#EAE4D7" stroke-width="2" stroke-opacity="0.72"/>
+            <circle r="23" fill="none" stroke="#EAE4D7" stroke-width="1.8" stroke-opacity="0.65"/>
+            <circle r="12" fill="none" stroke="#EAE4D7" stroke-width="1.6" stroke-opacity="0.58"/>
+          </g></g>
+</svg>

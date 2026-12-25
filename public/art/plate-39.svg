@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg-p39" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D3E6E"/>
+      <stop offset="100%" stop-color="#D8A63A"/>
+    </linearGradient>
+    <linearGradient id="sky-p39" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D8A63A"/>
+      <stop offset="62%" stop-color="#2A211B"/>
+      <stop offset="100%" stop-color="#1D3E6E"/>
+    </linearGradient>
+    <radialGradient id="glowrad-p39" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#D8A63A" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#1D3E6E" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#14100E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-p39">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#2A211B" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  
+      <rect width="400" height="500" fill="#1A1512"/>
+      <ellipse cx="172" cy="215" rx="145" ry="175" fill="url(#glowrad-p39)"/>
+      <path d="M 55 460 Q 175 295 355 375 L 385 500 L 15 500 Z" fill="#D8A63A" opacity="0.32"/>
+      <circle cx="164" cy="196" r="54" fill="#D8A63A" opacity="0.85"/>
+      <path d="M 118 265 Q 168 232 222 268 L 246 432 L 96 432 Z" fill="#1D3E6E" opacity="0.88"/>
+    
+</svg>

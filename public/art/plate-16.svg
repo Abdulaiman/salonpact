@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg-p16" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6E4726"/>
+      <stop offset="100%" stop-color="#A67542"/>
+    </linearGradient>
+    <linearGradient id="sky-p16" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A67542"/>
+      <stop offset="62%" stop-color="#261A12"/>
+      <stop offset="100%" stop-color="#6E4726"/>
+    </linearGradient>
+    <radialGradient id="glowrad-p16" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#A67542" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#6E4726" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#14100E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-p16">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.2" flood-color="#261A12" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  
+      <rect width="400" height="500" fill="#6E4726"/>
+      <rect x="36" y="36" width="328" height="428" rx="6" fill="#A67542" opacity="0.38" stroke="#E8C89B" stroke-opacity="0.45" stroke-width="2"/>
+      <circle cx="200" cy="212" r="82" fill="#A67542" opacity="0.78"/>
+      <rect x="132" y="310" width="136" height="108" rx="8" fill="#261A12" opacity="0.24"/>
+    
+</svg>
