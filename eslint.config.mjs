@@ -7,8 +7,9 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
+    // Default ignores of eslint-config-next + Amplify Gen 3 adapter output:
     ".next/**",
+    ".amplify/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
