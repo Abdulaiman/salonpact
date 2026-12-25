@@ -502,28 +502,9 @@ function renderPlateSvg(plateIdx, spec) {
 </svg>`;
 }
 
-// Generate unit-normalized 256-dim curatorial embedding from hue, warmth, sensitivity, aspect, and style
-function makeEmbedding256(hueDeg, warmth, isoTier, widthMm, heightMm, styleIdx, seedNum) {
-  const rand = mulberry32(seedNum * 31337 + 17);
-  const rad = (hueDeg * Math.PI) / 180;
-  const aspect = widthMm / heightMm;
-  const vec = new Float32Array(256);
-  for (let i = 0; i < 256; i++) {
-    const freq = (i % 16) + 1;
-    const band = Math.floor(i / 32);
-    let v = 0;
-    if (band === 0) v = Math.cos(rad * freq) * 0.85 + warmth * 0.3;
-    else if (band === 1) v = Math.sin(rad * freq) * 0.85 - warmth * 0.25;
-    else if (band === 2) v = (isoTier === 1 ? 0.75 : isoTier === 2 ? 0.1 : -0.65) * Math.cos(i * 0.4);
-    else if (band === 3) v = (aspect - 1.0) * 0.9 * Math.sin(i * 0.5);
-    else if (band === Math.min(7, 4 + (styleIdx % 4))) v = 0.72 * Math.cos(i * 0.7);
-    v += (rand() - 0.5) * 0.14;
-    vec[i] = v;
-  }
-  let norm = 0;
-  for (let i = 0; i < 256; i++) norm += vec[i] * vec[i];
-  norm = Math.sqrt(norm) || 1;
-  return '[' + Array.from(vec, (x) => (x / norm).toFixed(4)).join(',') + ']';
+// Emit compact deterministic SQL call for 256-dim halfvec embedding (keeps migration < 200 KB vs 1 MB Amplify limit)
+function makeEmbeddingSqlCall(hueDeg, warmth, isoTier, widthMm, heightMm, styleIdx, seedNum) {
+  return `private.synth_curatorial_halfvec(${Number(hueDeg).toFixed(2)}, ${Number(warmth).toFixed(2)}, ${isoTier}, ${widthMm}, ${heightMm}, ${styleIdx}, ${seedNum})`;
 }
 
 const STYLE_CATALOG = [
@@ -575,9 +556,9 @@ const placementRows = [];
 // 1. Add 14 Hero Works
 HERO_WORKS.forEach((h, idx) => {
   const plateAsset = `/art/plate-${String(idx + 1).padStart(2, '0')}.svg`;
-  const vec = makeEmbedding256(h.hueDeg, h.warmth, h.isoTier, h.widthMm, h.heightMm, idx % 8, idx + 1);
+  const vecSql = makeEmbeddingSqlCall(h.hueDeg, h.warmth, h.isoTier, h.widthMm, h.heightMm, idx % 8, idx + 1);
   artworkRows.push(
-    `(${sqlEsc(h.id)}, 'mfa-spring-2027', ${sqlEsc(h.artistSlug)}, ${sqlEsc(h.title)}, ${sqlEsc(h.publicAttribution)}, ${sqlEsc(h.mediumClass)}, ${h.isoTier}, ${h.widthMm}, ${h.heightMm}, ${h.weightKg}, ${h.maxLux}, ${h.annualLuxHrCap}, ${h.priorYtdLuxHrs}, ${sqlEsc(plateAsset)}, ARRAY[${h.palette.map(sqlEsc).join(',')}], ${sqlEsc(vec)}::extensions.halfvec(256))`
+    `(${sqlEsc(h.id)}, 'mfa-spring-2027', ${sqlEsc(h.artistSlug)}, ${sqlEsc(h.title)}, ${sqlEsc(h.publicAttribution)}, ${sqlEsc(h.mediumClass)}, ${h.isoTier}, ${h.widthMm}, ${h.heightMm}, ${h.weightKg}, ${h.maxLux}, ${h.annualLuxHrCap}, ${h.priorYtdLuxHrs}, ${sqlEsc(plateAsset)}, ARRAY[${h.palette.map(sqlEsc).join(',')}], ${vecSql})`
   );
   consignmentRows.push(
     `(${sqlEsc(h.id)}, 'mfa-spring-2027', ${sqlEsc(h.artistSlug)}, ${sqlEsc(h.legalName)}, ${sqlEsc(h.lenderCollection)}, ${sqlEsc(h.lenderAddress)}, ${h.reserveCents}, ${h.appraisalCents}, ${h.splitBp})`
@@ -619,13 +600,13 @@ for (let n = 15; n <= 600; n++) {
   const weightKg = Number(((widthMm * heightMm) / 85000 + 1.4).toFixed(1));
   const priorYtd = Math.round(rand() * (st.cap * 0.45));
   const hueJitter = (st.hue + (rand() - 0.5) * 28 + 360) % 360;
-  const vec = makeEmbedding256(hueJitter, st.warmth, st.iso, widthMm, heightMm, stIdx, n);
+  const vecSql = makeEmbeddingSqlCall(hueJitter, st.warmth, st.iso, widthMm, heightMm, stIdx, n);
 
   const reserveCents = (45 + ((n * 19) % 340)) * 10000; // $450 .. $3,850
   const appraisalCents = Math.round(reserveCents * 1.55);
 
   artworkRows.push(
-    `(${sqlEsc(id)}, 'mfa-spring-2027', ${sqlEsc(artistSlug)}, ${sqlEsc(title)}, ${sqlEsc(publicAttr)}, ${sqlEsc(st.medium)}, ${st.iso}, ${widthMm}, ${heightMm}, ${weightKg}, ${st.maxLux}, ${st.cap}, ${priorYtd}, ${sqlEsc(plateAsset)}, ARRAY[${pal.map(sqlEsc).join(',')}], ${sqlEsc(vec)}::extensions.halfvec(256))`
+    `(${sqlEsc(id)}, 'mfa-spring-2027', ${sqlEsc(artistSlug)}, ${sqlEsc(title)}, ${sqlEsc(publicAttr)}, ${sqlEsc(st.medium)}, ${st.iso}, ${widthMm}, ${heightMm}, ${weightKg}, ${st.maxLux}, ${st.cap}, ${priorYtd}, ${sqlEsc(plateAsset)}, ARRAY[${pal.map(sqlEsc).join(',')}], ${vecSql})`
   );
   consignmentRows.push(
     `(${sqlEsc(id)}, 'mfa-spring-2027', ${sqlEsc(artistSlug)}, ${sqlEsc(legalName)}, ${sqlEsc(isMayaExtra ? 'Artist Direct Consignment (Maya Lin-Chen)' : 'Regional Loan & MFA Open Call')}, ${sqlEsc(`${100 + n} Archival Way, Unit ${(n % 12) + 1}, Boston, MA`)}, ${reserveCents}, ${appraisalCents}, 7000)`
@@ -639,7 +620,65 @@ for (let n = 15; n <= 600; n++) {
   }
 }
 
-const seedSql = `-- Deterministic 600-Artwork SalonPact Vault & Canonical North Limestone Wall Seed
+const seedSql = `-- Deterministic 600-Artwork SalonPact Vault & Canonical North Limestone Wall Seed (<200 KB compact PG17 vector synthesizer)
+CREATE OR REPLACE FUNCTION private.synth_curatorial_halfvec(
+  p_hue numeric,
+  p_warmth numeric,
+  p_iso int,
+  p_w int,
+  p_h int,
+  p_style int,
+  p_seed int
+)
+RETURNS extensions.halfvec(256)
+LANGUAGE plpgsql
+IMMUTABLE
+SET search_path = ''
+AS $$
+DECLARE
+  v_rad    float8 := (p_hue::float8 * pi()) / 180.0;
+  v_aspect float8 := p_w::float8 / greatest(1.0, p_h::float8);
+  v_vals   float8[] := ARRAY[]::float8[];
+  v_norm   float8 := 0.0;
+  v_i      int;
+  v_band   int;
+  v_freq   int;
+  v_val    float8;
+  v_txt    text;
+BEGIN
+  FOR v_i IN 0..255 LOOP
+    v_freq := (v_i % 16) + 1;
+    v_band := v_i / 32;
+    v_val  := 0.0;
+    IF v_band = 0 THEN
+      v_val := cos(v_rad * v_freq) * 0.85 + (p_warmth::float8 * 0.30);
+    ELSIF v_band = 1 THEN
+      v_val := sin(v_rad * v_freq) * 0.85 - (p_warmth::float8 * 0.25);
+    ELSIF v_band = 2 THEN
+      v_val := (CASE WHEN p_iso = 1 THEN 0.75 WHEN p_iso = 2 THEN 0.10 ELSE -0.65 END) * cos(v_i * 0.4);
+    ELSIF v_band = 3 THEN
+      v_val := (v_aspect - 1.0) * 0.90 * sin(v_i * 0.5);
+    ELSIF v_band = least(7, 4 + (p_style % 4)) THEN
+      v_val := 0.72 * cos(v_i * 0.7);
+    END IF;
+    v_val := v_val + (sin((p_seed * 131 + v_i * 37)::float8) * 0.07);
+    v_vals := array_append(v_vals, v_val);
+    v_norm := v_norm + (v_val * v_val);
+  END LOOP;
+
+  v_norm := sqrt(v_norm);
+  IF v_norm < 1e-9 THEN
+    v_norm := 1.0;
+  END IF;
+
+  SELECT '[' || string_agg(round((u.x / v_norm)::numeric, 4)::text, ',' ORDER BY u.ord) || ']'
+  INTO v_txt
+  FROM unnest(v_vals) WITH ORDINALITY AS u(x, ord);
+
+  RETURN v_txt::extensions.halfvec(256);
+END;
+$$;
+
 INSERT INTO public.salons (id, title, venue_name, phase, show_dates)
 VALUES (
   'mfa-spring-2027',
@@ -691,6 +730,6 @@ VALUES
   ('mfa-spring-2027', 'juror-dr-lin', 'maya-chen',    2, 'prof-kenji-sato');
 `;
 
-const outSqlPath = path.join(ROOT, 'scripts', 'generated-vault-seed.sql');
+const outSqlPath = path.join(ROOT, 'migrations', '20261225143507_seed_salonpact_600_artwork_vault.sql');
 fs.writeFileSync(outSqlPath, seedSql, 'utf8');
-console.log(`Generated 48 SVG plates in public/art/ and 600-artwork SQL seed (${(seedSql.length / 1024).toFixed(1)} KB) at ${outSqlPath}`);
+console.log(`Generated 48 SVG plates in public/art/ and compact 600-artwork SQL seed (${(seedSql.length / 1024).toFixed(1)} KB) at ${outSqlPath}`);
