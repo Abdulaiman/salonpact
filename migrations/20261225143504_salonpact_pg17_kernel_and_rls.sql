@@ -40,6 +40,7 @@ create policy "salon_memberships_read_own" on public.salon_memberships
   for select to authenticated
   using (user_id = (select auth.uid()));
 grant select on public.salon_memberships to authenticated;
+grant select, insert, update, delete on public.salon_memberships to service_role;
 
 -- Private SECURITY DEFINER helpers (not exposed over /rest/rpc; strict empty search_path for db lint cleanliness)
 create or replace function private.caller_role(p_salon_id text)
