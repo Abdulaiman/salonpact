@@ -461,21 +461,21 @@ export function BlindJurySpace({
           {/* Interactive SVG Node-Link Relationship Graph */}
           <div className="surface-subtle rounded-2xl p-3 border overflow-hidden">
             <svg
-              viewBox="0 0 520 350"
+              viewBox="0 0 600 385"
               className="w-full h-auto block select-none"
               role="img"
               aria-label="Juror and artist relationship network"
             >
-              {/* 1-Hop Direct Advisor Arc: Dr. Lin (76,175) -> Julian Vance (420,64) */}
+              {/* 1-Hop Direct Advisor Arc: Dr. Lin (68,192) -> Julian Vance (506,66) */}
               <path
-                d="M 118 158 C 220 90, 300 64, 368 64"
+                d="M 106 164 C 188 86, 308 66, 434 66"
                 fill="none"
                 stroke="var(--hazard-fg)"
                 strokeWidth={3}
               />
               <text
-                x={242}
-                y={82}
+                x={248}
+                y={48}
                 textAnchor="middle"
                 fontSize={11}
                 fontWeight="600"
@@ -484,70 +484,86 @@ export function BlindJurySpace({
                 Thesis Advisor (1-Hop)
               </text>
 
-              {/* 2-Hop Shared Studio Path: Dr. Lin (76,175) -> Prof. Sato (255,175) -> Maya (420,175) */}
+              {/* 2-Hop Shared Studio Path: Dr. Lin (68,192) -> Prof. Sato (258,192) -> Maya (506,192) */}
               <line
-                x1={122}
-                y1={175}
-                x2={208}
-                y2={175}
+                x1={114}
+                y1={192}
+                x2={210}
+                y2={192}
                 stroke="var(--warn-fg)"
                 strokeWidth={3}
               />
               <line
-                x1={302}
-                y1={175}
-                x2={368}
-                y2={175}
+                x1={306}
+                y1={192}
+                x2={434}
+                y2={192}
                 stroke="var(--warn-fg)"
                 strokeWidth={3}
               />
               <text
-                x={165}
-                y={163}
+                x={162}
+                y={177}
                 textAnchor="middle"
-                fontSize={10}
+                fontSize={10.5}
                 fill="var(--text-muted)"
               >
                 Co-Advisor
               </text>
               <text
-                x={335}
-                y={163}
+                x={370}
+                y={177}
                 textAnchor="middle"
-                fontSize={10}
+                fontSize={10.5}
                 fontWeight="600"
                 fill="var(--warn-fg)"
               >
-                Shared Press (2-Hop)
+                Shared Press
+              </text>
+              <text
+                x={370}
+                y={211}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight="600"
+                fill="var(--warn-fg)"
+                opacity={0.9}
+              >
+                (2-Hop Tie)
               </text>
 
-              {/* Interactive Toggleable Bottom Arc: Dr. Lin (76,175) -> Atkins Trust (420,286) */}
-              <path
-                d="M 118 192 C 220 260, 300 286, 368 286"
-                fill="none"
-                stroke={
-                  hasAtkinsEdge ? "var(--hazard-fg)" : "var(--border-strong)"
-                }
-                strokeWidth={3}
-                strokeDasharray={hasAtkinsEdge ? "none" : "7 6"}
-              />
-              <text
-                x={242}
-                y={276}
-                textAnchor="middle"
-                fontSize={11}
-                fontWeight="600"
-                fill={
-                  hasAtkinsEdge ? "var(--hazard-fg)" : "var(--text-muted)"
-                }
+              {/* Interactive Toggleable Bottom Arc: Dr. Lin (68,192) -> Atkins Trust (506,318) */}
+              <g
+                style={{ cursor: "pointer" }}
+                onClick={() => void handleToggleAtkinsLink()}
               >
-                {hasAtkinsEdge
-                  ? "Advisory Board Tie Active"
-                  : "Click to Simulate Advisory Tie"}
-              </text>
+                <path
+                  d="M 106 220 C 188 298, 308 318, 434 318"
+                  fill="none"
+                  stroke={
+                    hasAtkinsEdge ? "var(--hazard-fg)" : "var(--border-strong)"
+                  }
+                  strokeWidth={3}
+                  strokeDasharray={hasAtkinsEdge ? "none" : "7 6"}
+                />
+                <text
+                  x={248}
+                  y={346}
+                  textAnchor="middle"
+                  fontSize={11}
+                  fontWeight="600"
+                  fill={
+                    hasAtkinsEdge ? "var(--hazard-fg)" : "var(--text-muted)"
+                  }
+                >
+                  {hasAtkinsEdge
+                    ? "Advisory Board Tie Active"
+                    : "Click to Simulate Advisory Tie"}
+                </text>
+              </g>
 
               {/* Hub Node: Dr. Marcus Lin */}
-              <g transform="translate(74, 175)">
+              <g transform="translate(68, 192)">
                 <circle
                   r={46}
                   fill="var(--bg-surface)"
@@ -574,12 +590,12 @@ export function BlindJurySpace({
               </g>
 
               {/* Bridge Node: Prof. Kenji Sato */}
-              <g transform="translate(255, 175)">
+              <g transform="translate(258, 192)">
                 <rect
-                  x={-46}
-                  y={-26}
-                  width={92}
-                  height={52}
+                  x={-48}
+                  y={-27}
+                  width={96}
+                  height={54}
                   rx={14}
                   fill="var(--bg-surface)"
                   stroke="var(--warn-border)"
@@ -605,12 +621,12 @@ export function BlindJurySpace({
               </g>
 
               {/* Target Node 1: Julian Vance (No. 14) */}
-              <g transform="translate(432, 64)">
+              <g transform="translate(506, 66)">
                 <rect
-                  x={-66}
-                  y={-30}
-                  width={132}
-                  height={60}
+                  x={-72}
+                  y={-31}
+                  width={144}
+                  height={62}
                   rx={14}
                   fill="var(--hazard-bg)"
                   stroke="var(--hazard-border)"
@@ -636,12 +652,12 @@ export function BlindJurySpace({
               </g>
 
               {/* Target Node 2: Maya Lin-Chen (No. 13) */}
-              <g transform="translate(432, 175)">
+              <g transform="translate(506, 192)">
                 <rect
-                  x={-66}
-                  y={-30}
-                  width={132}
-                  height={60}
+                  x={-72}
+                  y={-31}
+                  width={144}
+                  height={62}
                   rx={14}
                   fill="var(--warn-bg)"
                   stroke="var(--warn-border)"
@@ -668,15 +684,15 @@ export function BlindJurySpace({
 
               {/* Interactive Target Node 3: Atkins Heritage Trust (No. 01) */}
               <g
-                transform="translate(432, 286)"
+                transform="translate(506, 318)"
                 style={{ cursor: "pointer" }}
                 onClick={() => void handleToggleAtkinsLink()}
               >
                 <rect
-                  x={-66}
-                  y={-30}
-                  width={132}
-                  height={60}
+                  x={-72}
+                  y={-31}
+                  width={144}
+                  height={62}
                   rx={14}
                   fill={
                     hasAtkinsEdge ? "var(--hazard-bg)" : "var(--safe-bg)"
