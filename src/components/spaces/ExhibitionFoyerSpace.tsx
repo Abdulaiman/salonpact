@@ -86,7 +86,7 @@ export function ExhibitionFoyerSpace({
                 }}
               >
                 <DollarSign className="w-3.5 h-3.5" />
-                <span>SAVES ORGANIZERS $10,632 / YR + 45 HRS / SHOW</span>
+                <span>SAVES ORGANIZERS $10,992 / YR + 45 HRS / SHOW</span>
               </span>
               <span
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide border"
@@ -104,7 +104,7 @@ export function ExhibitionFoyerSpace({
             <h1 className="type-exhibition-title text-2xl sm:text-[1.92rem] leading-[1.14]">
               Running an art exhibition is like running a physical tech
               conference—except organizers pay{" "}
-              <span style={{ color: "var(--accent-brass)" }}>$10,872/year</span>{" "}
+              <span style={{ color: "var(--accent-brass)" }}>$11,232/year</span>{" "}
               across three disconnected tools because artists, blind judges, and
               room planners couldn&apos;t share one database.
             </h1>
@@ -189,7 +189,7 @@ export function ExhibitionFoyerSpace({
                       className="font-mono-tabular text-[11px] font-semibold line-through"
                       style={{ color: "var(--hazard-fg)" }}
                     >
-                      $4,800/yr
+                      $5,400/yr
                     </span>
                   </div>
                   <div className="text-xs font-semibold leading-snug pt-0.5">
@@ -238,7 +238,7 @@ export function ExhibitionFoyerSpace({
                       className="font-mono-tabular text-[11px] font-semibold line-through"
                       style={{ color: "var(--hazard-fg)" }}
                     >
-                      $2,400/yr
+                      $2,160/yr
                     </span>
                   </div>
                   <div className="text-xs font-semibold leading-snug pt-0.5">
@@ -690,13 +690,13 @@ export function ExhibitionFoyerSpace({
                 className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5"
                 style={{ color: "var(--safe-fg)" }}
               >
-                $10,632/yr
+                $10,992/yr
               </div>
               <div
                 className="text-[11px] mt-0.5"
                 style={{ color: "var(--text-muted)" }}
               >
-                $10,872 → $20/mo flat
+                $11,232 → $20/mo flat
               </div>
             </div>
 

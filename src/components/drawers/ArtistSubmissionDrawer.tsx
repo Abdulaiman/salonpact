@@ -44,6 +44,8 @@ export function ArtistSubmissionDrawer({
   const [medium, setMedium] = useState(
     "Prussian Cyanotype & Walnut Ink on Cotton Rag"
   );
+  const [widthMm, setWidthMm] = useState<number>(480);
+  const [heightMm, setHeightMm] = useState<number>(580);
   const [maxLux, setMaxLux] = useState<number>(50);
   const [legalName, setLegalName] = useState(
     "Maya Lin-Chen (Studio 4B Direct)"
@@ -67,8 +69,8 @@ export function ArtistSubmissionDrawer({
         title: title.trim(),
         mediumClass: medium.trim(),
         maxLux,
-        widthMm: 480,
-        heightMm: 580,
+        widthMm,
+        heightMm,
         legalName: legalName.trim(),
         lenderAddress: address.trim(),
         reserveDollars: reserveUsd,
@@ -214,6 +216,45 @@ export function ArtistSubmissionDrawer({
                     borderColor: "var(--border-strong)",
                   }}
                 />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block font-semibold mb-1">
+                    Frame Width (mm)
+                  </label>
+                  <input
+                    type="number"
+                    min={200}
+                    max={1800}
+                    required
+                    value={widthMm}
+                    onChange={(e) => setWidthMm(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border outline-none type-caliper-mono"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--border-strong)",
+                    }}
+                  />
+                </div>
+                <div>
+                  <label className="block font-semibold mb-1">
+                    Frame Height (mm)
+                  </label>
+                  <input
+                    type="number"
+                    min={200}
+                    max={1800}
+                    required
+                    value={heightMm}
+                    onChange={(e) => setHeightMm(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl border outline-none type-caliper-mono"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--border-strong)",
+                    }}
+                  />
+                </div>
               </div>
 
               <div className="space-y-1.5">
