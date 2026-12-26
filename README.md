@@ -25,22 +25,26 @@ Because those three spreadsheets and tools never talk to one another, galleries 
 
 ---
 
-## 15-Second Judge Walkthrough (Zero Login Wall, Light & Dark Modes)
+## 30-Second Studio Walkthrough (Zero Login Wall, Sunlit Gallery & Evening Opening Modes)
 
-Open the live URL (or `http://localhost:3000`). No account creation is required—the `9.0m × 3.6m` North Limestone Gallery Wall renders statically in `<60ms` in **Daylight Limestone Mode** or **Night Conservation Vault Mode**:
+Open the live URL (or `http://localhost:3000`). No account creation is required—the lifelike 3D-perspective `9.0m × 3.6m` North Travertine Exhibition Room loads cleanly in `<60ms` across **Sunlit Travertine Gallery** (Light) and **Intimate Evening Opening** (Dark) modes, organized across **four calm studio spaces** in the floating bottom dock (`Gallery Room`, `Blind Salon`, `Art Vault`, `Hanging Plan` — shortcuts `1`–`4`):
 
-1. **Click `Auto-Arrange Wall (<9ms PG17)` (or drag spotlights & frames at 60 FPS):**
-   - Notice *Anna Atkins' 1853 Botanical Cyanotype (`ART-001`)* starts under overlapping Spotlights `S1 + S2` at **`158.4 Lux`** (`3.1×` over its `50 Lux` paper-bleaching limit) and **`66.5"` high** (`7"` above wheelchair comfort).
-   - One click invokes `POST /rest/rpc/rpc_auto_hang_wall`: PostgreSQL 17 computes `int4multirange` open wall alcoves, balances ceiling dimmers, verifies `CIE 157` peak lux & 46-day cumulative lux-hour reciprocity, aligns frames to the **`49.2"` (`1250mm`) universal wheelchair + standing centerline**, and chains neighbors by **`halfvec(256)` HNSW chromatic harmony** in `<9ms`.
-2. **Switch Roles in 1 Click (`Chief Curator Elena` → `Blind Judge #2` → `Artist Maya` → `Public QR Visitor`):**
-   - Each role button exchanges a server-held secret for a **real AWS Amplify Gen 3 Managed Better Auth JWT** (`/api/demo-persona`) and queries PostgREST `/rest/artworks?select=...,artwork_sealed_consignment(*)`.
-   - Under **Chief Curator Elena**, all **14** wall works and all sealed collector home addresses & `$18,500` / `$42,000` reserve prices are unlocked.
-   - Switch to **Blind Judge #2 (Dr. Marcus Lin)**: **2 conflicted artworks (`ART-013` 2-hop studio conflict & `ART-014` 1-hop thesis advisee) physically vanish at the PostgreSQL 17 kernel (`14 → 12` rows)**, and every remaining artist name & price scrubs to **`null`** over the wire!
-   - Switch to **Artist Maya Lin-Chen**: unlocks **only** her own `$18,500` sealed consignment on `ART-013`, while all other 13 artists scrub to `null`.
-3. **Drag Any Painting Within `6"` (`150mm`) of a Neighbor (or Click Tour Step 3):**
-   - Releasing inside a neighbor's `±75mm` halo fires a real `PATCH /rest/wall_placements` that PostgreSQL 17's `btree_gist` spatial exclusion constraint (`zero_2d_frame_halo_collision`) rejects with **`HTTP 409 WRITE_CONFLICT` (`SQLSTATE 23P01`)**, triggering an elastic spring-rebound animation and logging the conflict in the **Live `/rest` Wire Inspector**.
-4. **Print the 1-Page Handyman Nail-Drill & Dimmer Work Order:**
-   - Click **`Print Drill Sheet`** to generate a clean landscape installation schedule with exact metric/imperial D-ring hook drill heights (`50mm` wire drop compensated), wall-stud cleat alerts for `≥10kg` sculptures, and ceiling spotlight dimmer percentages.
+1. **Step Inside the `Gallery Room` —Harmonize Lighting, Stroll Visitors & Inspect Paper Fade:**
+   - Notice *Anna Atkins' 1853 Botanical Cyanotype (`No. 01`)* begins under overlapping rotating ceiling lamps `S1 + S2` at **`158.4 lx`** (`3.1×` over its `50 lx` archival cap) and **`66.5"` high** (`7"` above comfortable seated gaze).
+   - **Drag the Seated Wheelchair or Standing Visitor** across the gallery floor, or click **`👁 Seated Gaze · 43"`** above the visitor to open the **First-Person Sightline & Specular Glass-Glare Simulator** (`+27.5°` steep neck tilt + blinding ceiling glare reflection vs `+7.8°` relaxed comfort).
+   - **Click any framed work on the wall** to slide open its **Curatorial Placard**, featuring an **Interactive Light-Fade Time-Lapse Scrubber (`Today → 1 Show → 1 Year → 5 Years`)** that visually simulates Prussian-blue paper photobleaching under current exposure vs `≤50 lx` conservation lighting.
+   - Click **`Harmonize Room & Lighting`** on the Curatorial Companion bar (`POST /rest/rpc/rpc_auto_hang_wall`): PostgreSQL 17 computes `int4multirange` open alcoves, dims the rotating ERCO ceiling canisters, clears every `CIE 157` lux breach, settles frames onto the **`49.2"` (`1250mm`) shared seated + standing horizon**, and orders neighbors by **`halfvec(256)` HNSW chromatic harmony**.
+2. **Switch Studio Perspectives in 1 Click (`Elena · Curator` → `Dr. Lin · Guest Juror` → `Maya · Artist` → `Visitor`):**
+   - Each perspective pill in the top header exchanges a server-held secret for a **real AWS Amplify Gen 3 Managed Better Auth JWT** (`/api/demo-persona`) and queries PostgREST `/rest/artworks?select=...,artwork_sealed_consignment(*)`.
+   - Under **`Elena · Curator`**, all **14** wall works and all sealed collector provenance & `$18,500` / `$42,000` reserve envelopes are unlocked.
+   - Switch to **`Dr. Lin · Guest Juror`**: **2 studio-connected works (`No. 13` 2-hop shared foundry & `No. 14` 1-hop thesis advisee) step off the wall into faint plaster dust-shadow alcoves (`14 → 12` rows at the PostgreSQL 17 kernel)**, and every remaining artist identity & reserve scrubs to **`null`** over the wire. Open **`Blind Salon`** (`2`) to cast double-blind 5-star ballots and explore the interactive **Visual Studio Relationship Web** (with 1-click PG17 `MERGE` conflict toggling).
+   - Switch to **`Maya · Artist`**: opens **only** her own `$18,500` consignment envelope on `No. 13`, while all other 13 artists remain sealed.
+3. **Feel Physical Frame Physics & `6"` Breathing Room (`HTTP 409` Rebound + Live `Ledger`):**
+   - Lift and drag any framed artwork across the plaster wall with realistic pendulum momentum and live `6"` (`150mm`) brass spacer calipers. Releasing within `6"` of a neighbor fires a real `PATCH /rest/wall_placements` that PostgreSQL 17's `btree_gist` exclusion constraint (`zero_2d_frame_halo_collision`) declines with **`HTTP 409 WRITE_CONFLICT` (`SQLSTATE 23P01`)**, easing the frame back to its resting mark.
+   - Click **`Ledger`** (`●`) in the top-right header at any time to slide open the **Live AWS PostgreSQL 17 & PostgREST Wire Ledger** and trigger 1-click kernel proofs (`409` frame halo, `409` cross-show loan overlap on `No. 15`, and `409` forged COI ballot guard).
+4. **Curate the `Art Vault` & Print the `Hanging Plan` Crew Sheet:**
+   - Open **`Art Vault`** (`3`) to browse the 600-work collection ranked by `halfvec(256)` radial color-harmony rings, hang works into open alcoves in 1 click, or consign new open-call entries via **`Submit Your Work`**.
+   - Open **`Hanging Plan`** (`4`) to inspect the interactive laser-level preparator drill schematic, adjust the 3-subscription studio savings calculator, and print a clean 1-page landscape crew work order.
 
 ---
 

@@ -105,13 +105,13 @@ export function AuthModal({
             <KeyRound className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="font-editorial text-2xl font-bold leading-tight">
-              Managed Better Auth
+            <h2 className="font-editorial text-2xl font-semibold leading-tight">
+              Studio Member Pass
             </h2>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
               {isLiveBackend
-                ? "Connected to AWS Amplify Gen 3 /auth endpoint"
-                : "Local Parity Preview (deploys to AWS Amplify Gen 3 /auth)"}
+                ? "Artist & Curatorial Sign-In · AWS Amplify Gen 3 Better Auth"
+                : "Local Studio Preview · Deploys to AWS Amplify Gen 3 /auth"}
             </p>
           </div>
         </div>
@@ -134,10 +134,10 @@ export function AuthModal({
               </div>
             </div>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-              Every PostgREST query now carries your Better Auth Bearer JWT. You
-              can submit your own artwork + secret reserve price in Tab 4 and
-              verify that only you and the Chief Curator can read your sealed
-              consignment row.
+              Your studio session is active. Open <strong>Art Vault</strong> and
+              choose <strong>Submit Your Work</strong> to consign an artwork
+              with a sealed reserve envelope that stays private from guest
+              jurors and walk-in visitors.
             </p>
             <button
               type="button"
@@ -151,7 +151,7 @@ export function AuthModal({
               }}
             >
               <LogOut className="w-4 h-4" />
-              <span>Sign Out to Public QR Visitor (anon)</span>
+              <span>Step Out to Walk-In Visitor View</span>
             </button>
           </div>
         ) : (
@@ -305,10 +305,11 @@ export function AuthModal({
             >
               <Shield className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
-                <strong>Fastest Judge Path:</strong> The 4 role buttons in the
-                top bar (<em>Curator</em>, <em>Blind Judge #2</em>,{" "}
-                <em>Artist Maya</em>, <em>QR Visitor</em>) exchange real
-                server-side Better Auth tokens in 1 click—no typing needed!
+                <strong>Instant Studio Lenses:</strong> Use the{" "}
+                <em>Viewing as</em> bar in the top header (
+                <em>Elena · Curator</em>, <em>Dr. Lin · Guest Juror</em>,{" "}
+                <em>Maya · Artist</em>, <em>Visitor</em>) to experience real
+                server-side Better Auth sessions in 1 click—no typing required.
               </span>
             </div>
           </>

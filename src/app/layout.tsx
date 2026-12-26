@@ -15,7 +15,8 @@ const plusJakarta = Plus_Jakarta_Sans({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -25,9 +26,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SalonPact — Unbiased Art Jury, Conservation Light & Wheelchair Wall Planner",
+  title: "SalonPact — Exhibition Companion, Blind Jury Easel & Conservation Studio",
   description:
-    "Replaces $5,000–$14,000/yr across Submittable, Artlogic & Vectorworks with one PostgreSQL 17 spatial, photometric & double-blind RLS workbench on AWS Amplify Gen 3.",
+    "An interactive curatorial companion for spatial exhibition hanging, conservation lighting, accessible sightlines, and double-blind jurying.",
 };
 
 const themeInitScript = `
@@ -56,7 +57,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col selection:bg-sky-600/20">
+      <body className="min-h-full flex flex-col selection:bg-amber-700/20">
         {children}
       </body>
     </html>

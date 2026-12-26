@@ -40,17 +40,25 @@ import {
   PersonaId,
   resetSandboxScenario,
   runAutoHangSolver,
+  submitBlindJuryBallot,
   subscribeWireLogs,
   switchPersonaSession,
 } from "@/lib/amplify-client";
-import { TopCommandBar } from "./TopCommandBar";
-import { PlainEnglishStoryStrip } from "./PlainEnglishStoryStrip";
-import { GalleryWallCanvas } from "./GalleryWallCanvas";
-import { SelectedArtworkPanel } from "./SelectedArtworkPanel";
 import {
-  EngineeringInspectorTabs,
-  InspectorTabId,
-} from "./EngineeringInspectorTabs";
+  formatCatalogueNo,
+  StudioSpaceId,
+} from "@/lib/curatorial-formatting";
+import { StudioHeader } from "./chrome/StudioHeader";
+import { StudioDock } from "./chrome/StudioDock";
+import { CuratorialCompanionPill } from "./chrome/CuratorialCompanionPill";
+import { GalleryRoomSpace } from "./spaces/GalleryRoomSpace";
+import { BlindJurySpace } from "./spaces/BlindJurySpace";
+import { ArtVaultSpace } from "./spaces/ArtVaultSpace";
+import { InstallAndValueSpace } from "./spaces/InstallAndValueSpace";
+import { ArtworkCompanionDrawer } from "./drawers/ArtworkCompanionDrawer";
+import { ArtistSubmissionDrawer } from "./drawers/ArtistSubmissionDrawer";
+import { DatabaseProofDrawer } from "./drawers/DatabaseProofDrawer";
+import { VisitorPovModal } from "./modals/VisitorPovModal";
 import { AuthModal } from "./AuthModal";
 import { PrintBlueprintSheet } from "./PrintBlueprintSheet";
 
@@ -102,6 +110,23 @@ export function SalonPactWorkbench() {
     getWireLogsSnapshot,
     getWireLogsServerSnapshot
   );
+
+  // Studio Navigation & Overlay Drawers (All closed on initial load for serene first glance!)
+  const [activeSpace, setActiveSpace] = useState<StudioSpaceId>("room");
+  const [isPlacardOpen, setIsPlacardOpen] = useState(false);
+  const [isSubmissionOpen, setIsSubmissionOpen] = useState(false);
+  const [isProofDrawerOpen, setIsProofDrawerOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [povState, setPovState] = useState<{
+    open: boolean;
+    mode: "wheelchair" | "standing";
+  }>({ open: false, mode: "wheelchair" });
+
+  // Strolling Floor Visitors (Default: Wheelchair guest in front of Atkins No. 01; Standing guest in front of Vermeer No. 09)
+  const [wheelchairVisitorX, setWheelchairVisitorX] = useState<number>(2720);
+  const [standingVisitorX, setStandingVisitorX] = useState<number>(6350);
+
+  // Live AWS Workspace State
   const [activePersona, setActivePersona] = useState<PersonaId>("curator");
   const [isSwitchingPersona, setIsSwitchingPersona] = useState(false);
   const [customUser, setCustomUser] = useState<{
@@ -109,9 +134,7 @@ export function SalonPactWorkbench() {
     email: string;
     name: string;
   } | null>(null);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
-  // Instant <60ms Static / Cold-Wake Canonical Initial State (0ms loading spinner!)
   const [artworks, setArtworks] = useState<ArtworkRecord[]>(
     INITIAL_CURATOR_ARTWORKS
   );
@@ -129,21 +152,14 @@ export function SalonPactWorkbench() {
 
   const [selectedArtworkId, setSelectedArtworkId] =
     useState<string>("art-001");
-  const [activeTab, setActiveTab] = useState<InspectorTabId>("wire");
   const [isLiveAws, setIsLiveAws] = useState(false);
   const [isBusySolver, setIsBusySolver] = useState(false);
-  const [reboundPlacementId, setReboundPlacementId] = useState<string | null>(
-    null
-  );
-  const [conflictBanner, setConflictBanner] = useState<string | null>(null);
-  const [lastSolverSummary, setLastSolverSummary] = useState<string | null>(
-    null
-  );
-
-  // 3-Click Tour Milestones
-  const [step1Done, setStep1Done] = useState(false);
-  const [step2Done, setStep2Done] = useState(false);
-  const [step3Done, setStep3Done] = useState(false);
+  const [isHarmonizing, setIsHarmonizing] = useState(false);
+  const [reboundInfo, setReboundInfo] = useState<{
+    placementId: string;
+    dxPx: number;
+  } | null>(null);
+  const [whisperNotice, setWhisperNotice] = useState<string | null>(null);
 
   const isBackendConfigured = hasConfiguredAmplifyBackend();
 
@@ -151,7 +167,6 @@ export function SalonPactWorkbench() {
     let cancelled = false;
     const sbx = getOrCreateSandboxId();
 
-    // Boot initial session & live PG17 workspace silently behind instant render
     void (async () => {
       await switchPersonaSession("curator");
       const res = await fetchWorkspaceData(sbx, true);
@@ -170,14 +185,62 @@ export function SalonPactWorkbench() {
     };
   }, []);
 
+  // Keyboard shortcuts: 1-4 switch studio spaces; Escape closes active drawer/modal
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (e.key === "Escape") {
+        setPovState((s) => ({ ...s, open: false }));
+        setIsPlacardOpen(false);
+        setIsSubmissionOpen(false);
+        setIsProofDrawerOpen(false);
+        setIsAuthModalOpen(false);
+      } else if (e.key === "1") {
+        setActiveSpace("room");
+      } else if (e.key === "2") {
+        setActiveSpace("jury");
+      } else if (e.key === "3") {
+        setActiveSpace("vault");
+      } else if (e.key === "4") {
+        setActiveSpace("install");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const showWhisper = (msg: string) => {
+    setWhisperNotice(msg);
+  };
+
+  // Vernissage House-Lights Dimmer Theme Switch
   const handleToggleTheme = (next: "light" | "dark") => {
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      window.localStorage.setItem("salonpact-theme", next);
-    } catch {
-      // Ignore storage failures in private browsing
+    const apply = () => {
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        window.localStorage.setItem("salonpact-theme", next);
+      } catch {
+        // Ignore storage restrictions
+      }
+      window.dispatchEvent(new Event("salonpact-theme-change"));
+    };
+
+    if (
+      typeof document !== "undefined" &&
+      "startViewTransition" in document &&
+      typeof (document as Document & { startViewTransition?: unknown })
+        .startViewTransition === "function"
+    ) {
+      (
+        document as Document & {
+          startViewTransition: (cb: () => void) => void;
+        }
+      ).startViewTransition(apply);
+    } else {
+      apply();
     }
-    window.dispatchEvent(new Event("salonpact-theme-change"));
   };
 
   const refreshWorkspace = useCallback(async () => {
@@ -195,17 +258,31 @@ export function SalonPactWorkbench() {
     persona: Exclude<PersonaId, "custom">
   ) => {
     setIsSwitchingPersona(true);
-    setConflictBanner(null);
     try {
       await switchPersonaSession(persona);
       setActivePersona(persona);
       setCustomUser(null);
+
       if (persona === "juror") {
-        setStep2Done(true);
-        setActiveTab("wire");
+        showWhisper(
+          "Viewing as Guest Juror Dr. Lin — 2 studio-connected works stepped off the wall, and all artist names & reserves are sealed."
+        );
       } else if (persona === "artist") {
         setSelectedArtworkId("art-013");
+        setIsPlacardOpen(true);
+        showWhisper(
+          "Viewing as Artist Maya Lin-Chen — your $18,500 consignment envelope on No. 13 is open, while fellow artists remain private."
+        );
+      } else if (persona === "anon") {
+        showWhisper(
+          "Viewing as Walk-In Gallery Visitor — public artwork stories are open; private collector ledgers stay behind the scenes."
+        );
+      } else {
+        showWhisper(
+          "Viewing as Curator Elena Vance — all 14 works and private collector envelopes are open."
+        );
       }
+
       const res = await fetchWorkspaceData(sandboxId, true);
       setArtworks(res.data.artworks);
       setRawPlacements(res.data.placements);
@@ -253,20 +330,38 @@ export function SalonPactWorkbench() {
     return map;
   }, [parsedPlacements, artworksById, spotlights]);
 
-  const selectedArtwork = artworksById.get(selectedArtworkId) ?? artworks[0] ?? null;
+  const roomHealth = useMemo(() => {
+    let luxIssues = 0;
+    let heightIssues = 0;
+    let totalAttention = 0;
+    for (const d of diagnosticsByPlacement.values()) {
+      if (d.isPeakLuxBreach || d.isAnnualDoseBreach) luxIssues += 1;
+      if (d.isWheelchairHighBreach || d.isTooLowBreach) heightIssues += 1;
+      if (!d.isAllSafe) totalAttention += 1;
+    }
+    return { luxIssues, heightIssues, totalAttention };
+  }, [diagnosticsByPlacement]);
+
+  const selectedArtwork =
+    artworksById.get(selectedArtworkId) ?? artworks[0] ?? null;
   const selectedPlacement =
     parsedPlacements.find((p) => p.artwork_id === selectedArtwork?.id) ?? null;
   const selectedDiagnostics = selectedPlacement
     ? diagnosticsByPlacement.get(selectedPlacement.id) ?? null
     : null;
 
-  const triggerSpringRebound = (placementId: string, msg: string) => {
-    setConflictBanner(msg);
-    setReboundPlacementId(placementId);
-    setStep3Done(true);
+  const triggerCushionedRebound = (
+    placementId: string,
+    dxPx: number,
+    message: string
+  ) => {
+    setReboundInfo({ placementId, dxPx });
+    showWhisper(message);
     setTimeout(() => {
-      setReboundPlacementId((curr) => (curr === placementId ? null : curr));
-    }, 650);
+      setReboundInfo((curr) =>
+        curr?.placementId === placementId ? null : curr
+      );
+    }, 620);
   };
 
   const handleCommitPlacement = async (
@@ -276,11 +371,8 @@ export function SalonPactWorkbench() {
     y0: number,
     y1: number
   ) => {
-    setConflictBanner(null);
-    setLastSolverSummary(null);
-
-    // Optimistic preview while round-tripping
     const prevPlacements = rawPlacements;
+    const prevTarget = parsedPlacements.find((p) => p.id === placementId);
     setRawPlacements((curr) =>
       curr.map((p) =>
         p.id === placementId
@@ -298,13 +390,18 @@ export function SalonPactWorkbench() {
       y1
     );
     if (!res.ok) {
-      // Revert back to valid anchor & play elastic spring-rebound!
       setRawPlacements(prevPlacements);
-      triggerSpringRebound(
+      const attemptedCenter = (x0 + x1) / 2;
+      const origCenter = prevTarget?.centerX ?? attemptedCenter;
+      const dxPx = attemptedCenter >= origCenter ? -22 : 22;
+      const catLabel = prevTarget
+        ? formatCatalogueNo(prevTarget.artwork_id)
+        : "Frame";
+      triggerCushionedRebound(
         placementId,
-        "Blocked by PostgreSQL 17 btree_gist Exclusion (HTTP 409 WRITE_CONFLICT): Frames must keep ≥ 6 inches (150mm) clearance for drill hooks!"
+        dxPx,
+        `Gently eased ${catLabel} back to its resting mark — neighboring works keep 6 inches of breathing room so neither crowds the other.`
       );
-      setActiveTab("wire");
     }
   };
 
@@ -329,28 +426,30 @@ export function SalonPactWorkbench() {
     await commitSpotlightUpdate(sandboxId, spotlightId, patch);
   };
 
-  const handleAutoArrange = async () => {
+  // 880ms Staggered Room & Lighting Harmonizing Choreography
+  const handleHarmonizeRoom = async () => {
     setIsBusySolver(true);
-    setConflictBanner(null);
+    setIsHarmonizing(true);
+    setWhisperNotice(null);
     try {
-      const res = await runAutoHangSolver(
-        sandboxId,
-        selectedArtwork?.id ?? "art-001"
-      );
+      await runAutoHangSolver(sandboxId, selectedArtwork?.id ?? "art-001");
       await refreshWorkspace();
-      setStep1Done(true);
-      setLastSolverSummary(
-        `PG17 Auto-Hang solved in ${res.sql_exec_ms}ms: Hung ${res.hung_count} works along 49.2" wheelchair-accessible centerline with 0 spotlight fade breaches • Free alcoves: ${res.remaining_free_multirange}`
-      );
+      // Move seated visitor calmly in front of No. 01's new alcove so gaze fan aligns
+      setWheelchairVisitorX(520);
     } finally {
       setIsBusySolver(false);
+      setTimeout(() => {
+        setIsHarmonizing(false);
+      }, 900);
     }
   };
 
-  const handleQuickFixSingleArtwork = async () => {
-    if (!selectedPlacement || !selectedArtwork) return;
-    setConflictBanner(null);
-    // Dim overlapping West & Center beams to conservation-safe levels and lower frame if needed
+  const handleQuickFixArtwork = async (artworkId: string) => {
+    const targetPl = parsedPlacements.find((p) => p.artwork_id === artworkId);
+    const targetArt = artworksById.get(artworkId);
+    if (!targetPl || !targetArt) return;
+
+    setIsHarmonizing(true);
     const safeDim1 = 22;
     const safeDim2 = 24;
     handleUpdateSpotlightLocal("spot-1", { dimmer_pct: safeDim1 });
@@ -360,21 +459,21 @@ export function SalonPactWorkbench() {
       commitSpotlightUpdate(sandboxId, "spot-2", { dimmer_pct: safeDim2 }),
     ]);
 
-    if (selectedPlacement.centerY > 1520) {
-      const h = selectedPlacement.y1 - selectedPlacement.y0;
+    if (targetPl.centerY > 1520) {
+      const h = targetPl.y1 - targetPl.y0;
       const targetY0 = Math.round(UNIVERSAL_COMFORT_CENTER_MM - h / 2);
       const moveRes = await commitPlacementMove(
         sandboxId,
-        selectedPlacement.id,
-        selectedPlacement.x0,
-        selectedPlacement.x1,
+        targetPl.id,
+        targetPl.x0,
+        targetPl.x1,
         targetY0,
         targetY0 + h
       );
       if (moveRes.ok) {
         setRawPlacements((curr) =>
           curr.map((p) =>
-            p.id === selectedPlacement.id
+            p.id === targetPl.id
               ? { ...p, y_frame_mm: `[${targetY0},${targetY0 + h})` }
               : p
           )
@@ -382,61 +481,32 @@ export function SalonPactWorkbench() {
       }
     }
 
-    setStep1Done(true);
-    setLastSolverSummary(
-      `Conservation Fix Applied: Dimmed Spotlights S1/S2 & aligned ${selectedArtwork.title} to wheelchair-friendly sightline.`
+    showWhisper(
+      `Softened the overhead lamps and settled ${formatCatalogueNo(artworkId)} onto the 49.2″ shared horizon.`
     );
+    setTimeout(() => setIsHarmonizing(false), 750);
   };
 
-  const handleResetDemo = async () => {
+  const handleResetRoom = async () => {
     setIsBusySolver(true);
-    setConflictBanner(null);
-    setLastSolverSummary(null);
+    setWhisperNotice(null);
     try {
       await resetSandboxScenario(sandboxId);
       await refreshWorkspace();
       setSelectedArtworkId("art-001");
+      setWheelchairVisitorX(2720);
+      setStandingVisitorX(6350);
     } finally {
       setIsBusySolver(false);
     }
   };
 
-  // Interactive Tour Step 3: Trigger a live 150mm halo collision against neighbor frame to prove HTTP 409 + spring rebound!
-  const handleTriggerCollisionDemo = async () => {
-    const target =
-      parsedPlacements.find((p) => p.artwork_id === "art-002") ??
-      parsedPlacements[0];
-    const neighbor =
-      parsedPlacements.find((p) => p.artwork_id === "art-003") ??
-      parsedPlacements[1];
-    if (!target || !neighbor) return;
-
-    onSelectForCollision(target.artwork_id);
-    const w = target.x1 - target.x0;
-    const h = target.y1 - target.y0;
-    // Attempt to place target only 40mm away from neighbor (< 150mm required by x_halo_mm ±75mm!)
-    const collidingX0 = neighbor.x0 - w - 40;
-    await handleCommitPlacement(
-      target.id,
-      collidingX0,
-      collidingX0 + w,
-      neighbor.y0,
-      neighbor.y0 + h
-    );
-  };
-
-  const onSelectForCollision = (artId: string) => {
-    setSelectedArtworkId(artId);
-  };
-
-  const handleMountVaultArtwork = async (art: {
+  const handleHangVaultArtwork = async (art: {
     id: string;
     width_mm: number;
     height_mm: number;
     title: string;
   }) => {
-    setConflictBanner(null);
-    // Find open horizontal slot along upper conservation band y0=1680 or right edge
     const candidateSlots: Array<[number, number]> = [
       [1640, 1690],
       [3180, 1660],
@@ -452,30 +522,45 @@ export function SalonPactWorkbench() {
       if (res.ok) {
         await refreshWorkspace();
         setSelectedArtworkId(art.id);
-        setLastSolverSummary(
-          `Mounted ${art.id.toUpperCase()} (${art.title}) into verified 150mm-clear wall alcove.`
+        setActiveSpace("room");
+        showWhisper(
+          `Hung ${formatCatalogueNo(art.id)} (${art.title}) in an open alcove with 6 inches of breathing room.`
         );
         return;
       }
     }
 
-    // If all candidate slots collide, surface the real 409 message
-    const fallbackRes = await mountVaultArtworkToWall(
-      sandboxId,
-      art,
-      7800,
-      1660
+    showWhisper(
+      "The North Wall alcoves are currently full — harmonize the room first to open fresh wall space."
     );
-    if (!fallbackRes.ok) {
-      setConflictBanner(
-        `HTTP ${fallbackRes.status} (${fallbackRes.code ?? "WRITE_CONFLICT"}): Wall alcoves full — run Auto-Arrange Wall first to open fresh multirange space!`
-      );
-      setActiveTab("wire");
-    }
+    setActiveSpace("room");
   };
 
-  const handleTestDoubleLoanConflict = async () => {
-    setConflictBanner(null);
+  // Judge Stress-Test Helpers
+  const handleTestHaloCollision = async () => {
+    setActiveSpace("room");
+    const target =
+      parsedPlacements.find((p) => p.artwork_id === "art-002") ??
+      parsedPlacements[0];
+    const neighbor =
+      parsedPlacements.find((p) => p.artwork_id === "art-003") ??
+      parsedPlacements[1];
+    if (!target || !neighbor) return;
+
+    setSelectedArtworkId(target.artwork_id);
+    const w = target.x1 - target.x0;
+    const h = target.y1 - target.y0;
+    const collidingX0 = neighbor.x0 - w - 40;
+    await handleCommitPlacement(
+      target.id,
+      collidingX0,
+      collidingX0 + w,
+      neighbor.y0,
+      neighbor.y0 + h
+    );
+  };
+
+  const handleTestLoanConflict = async () => {
     const res = await mountVaultArtworkToWall(
       sandboxId,
       { id: "art-015", width_mm: 480, height_mm: 500 },
@@ -483,17 +568,40 @@ export function SalonPactWorkbench() {
       1690
     );
     if (!res.ok) {
-      setStep3Done(true);
-      setConflictBanner(
-        "Blocked by PostgreSQL 17 Temporal Exclusion zero_overlapping_show_loan (HTTP 409 WRITE_CONFLICT): ART-015 is already loaned to East Shaded Alcove for Mar 15 – May 1, 2027!"
+      showWhisper(
+        "Loan Schedule Protected: No. 15 is already promised to the East Paper Alcove during overlapping exhibition dates."
       );
-      setActiveTab("wire");
     }
   };
 
+  const handleTestForgedCoiVote = async () => {
+    if (activePersona !== "juror") {
+      await handleSelectPersona("juror");
+    }
+    const res = await submitBlindJuryBallot({
+      artworkId: "art-013",
+      stars: 5,
+      blindNote: "Direct API ballot attempt on studio-connected work",
+    });
+    if (!res.ok) {
+      showWhisper(
+        "Fairness Shield Held: The database declined a ballot on stepped-aside No. 13 due to Dr. Lin's shared studio tie."
+      );
+    }
+  };
+
+  const eligibleJuryCount = useMemo(
+    () =>
+      artworks.filter((a) => a.id <= "art-014" || a.id.startsWith("art-sub-"))
+        .length,
+    [artworks]
+  );
+
+  const hasRecentConflict = Boolean(wireLogs[0]?.isConflict);
+
   return (
     <div className="min-h-screen flex flex-col">
-      <TopCommandBar
+      <StudioHeader
         theme={theme}
         onToggleTheme={handleToggleTheme}
         activePersona={activePersona}
@@ -502,84 +610,184 @@ export function SalonPactWorkbench() {
         onSelectPersona={(p) => void handleSelectPersona(p)}
         onOpenAuthModal={() => setIsAuthModalOpen(true)}
         isLiveAws={isLiveAws}
-        isBackendConfigured={isBackendConfigured}
-        sandboxId={sandboxId}
-        onPrintBlueprint={() => window.print()}
+        wireCount={wireLogs.length}
+        hasRecentConflict={hasRecentConflict}
+        onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
       />
 
-      <PlainEnglishStoryStrip
-        step1Done={step1Done}
-        step2Done={step2Done}
-        step3Done={step3Done}
-        onTriggerStep1AutoFix={() => void handleAutoArrange()}
-        onTriggerStep2BlindJudge={() => void handleSelectPersona("juror")}
-        onTriggerStep3CollisionDemo={() => void handleTriggerCollisionDemo()}
-      />
-
-      <main className="no-print flex-1 max-w-[1640px] w-full mx-auto px-3 sm:px-5 py-3.5 space-y-3.5">
-        {/* Hero Full-Width Panoramic 9.0m x 3.6m Gallery Wall Canvas */}
-        <GalleryWallCanvas
-          artworksById={artworksById}
-          placements={parsedPlacements}
-          spotlights={spotlights}
-          selectedArtworkId={selectedArtwork?.id ?? "art-001"}
-          onSelectArtwork={setSelectedArtworkId}
-          activePersona={activePersona}
-          reboundPlacementId={reboundPlacementId}
-          conflictBanner={conflictBanner}
-          lastSolverSummary={lastSolverSummary}
-          isBusySolver={isBusySolver}
-          onCommitPlacement={handleCommitPlacement}
-          onUpdateSpotlightLocal={handleUpdateSpotlightLocal}
-          onCommitSpotlight={handleCommitSpotlight}
-          onAutoArrange={() => void handleAutoArrange()}
-          onResetDemo={() => void handleResetDemo()}
-        />
-
-        {/* Lower 2-Column Command Deck: Selected Artwork Physics + RLS Vault (5 cols) & 4-Tab Engineering Deck (7 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
-          <div className="lg:col-span-5">
-            <SelectedArtworkPanel
-              artwork={selectedArtwork}
-              placement={selectedPlacement}
-              diagnostics={selectedDiagnostics}
-              activePersona={activePersona}
-              onQuickFixSingleArtwork={() => void handleQuickFixSingleArtwork()}
-            />
-          </div>
-
-          <div className="lg:col-span-7">
-            <EngineeringInspectorTabs
-              activeTab={activeTab}
-              onSelectTab={setActiveTab}
-              wireLogs={wireLogs}
-              activePersona={activePersona}
-              selectedArtwork={selectedArtwork}
+      {/* ACTIVE STUDIO SPACE STAGE */}
+      <main className="no-print flex-1 flex flex-col">
+        {activeSpace === "room" && (
+          <div className="flex-1 max-w-[1640px] w-full mx-auto px-3 sm:px-6 pt-3 pb-24 flex flex-col justify-between gap-3">
+            <GalleryRoomSpace
               artworksById={artworksById}
               placements={parsedPlacements}
               spotlights={spotlights}
-              coiEdges={coiEdges}
-              coiClosure={coiClosure}
-              ballots={ballots}
-              onRefreshWorkspace={refreshWorkspace}
-              onMountVaultArtwork={handleMountVaultArtwork}
-              onTestDoubleLoanConflict={handleTestDoubleLoanConflict}
-              onSelectArtworkId={setSelectedArtworkId}
-              onPrintBlueprint={() => window.print()}
+              selectedArtworkId={selectedArtwork?.id ?? "art-001"}
+              isHarmonizing={isHarmonizing}
+              isBusySolver={isBusySolver}
+              activePersona={activePersona}
+              reboundInfo={reboundInfo}
+              wheelchairVisitorX={wheelchairVisitorX}
+              standingVisitorX={standingVisitorX}
+              onChangeWheelchairVisitorX={setWheelchairVisitorX}
+              onChangeStandingVisitorX={setStandingVisitorX}
+              onSelectArtworkOnWall={(artId, openDrawer) => {
+                setSelectedArtworkId(artId);
+                if (openDrawer) setIsPlacardOpen(true);
+              }}
+              onOpenVisitorPov={(artId, mode) => {
+                setSelectedArtworkId(artId);
+                setPovState({ open: true, mode });
+              }}
+              onCommitPlacement={handleCommitPlacement}
+              onUpdateSpotlightLocal={handleUpdateSpotlightLocal}
+              onCommitSpotlight={handleCommitSpotlight}
+              onHarmonizeRoom={() => void handleHarmonizeRoom()}
+              onQuickFixArtwork={(artId) => void handleQuickFixArtwork(artId)}
+              onResetRoom={() => void handleResetRoom()}
+            />
+
+            <CuratorialCompanionPill
+              activePersona={activePersona}
+              luxIssueCount={roomHealth.luxIssues}
+              heightIssueCount={roomHealth.heightIssues}
+              isBusySolver={isBusySolver}
+              whisperNotice={whisperNotice}
+              onClearWhisper={() => setWhisperNotice(null)}
+              onHarmonizeRoom={() => void handleHarmonizeRoom()}
+              onEnterBlindSalon={() => {
+                void handleSelectPersona("juror");
+                setActiveSpace("jury");
+              }}
+              onOpenVisitorPov={() => {
+                setSelectedArtworkId("art-001");
+                setPovState({ open: true, mode: "wheelchair" });
+              }}
+              onResetHang={() => void handleResetRoom()}
+              onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
             />
           </div>
-        </div>
+        )}
+
+        {activeSpace === "jury" && (
+          <BlindJurySpace
+            artworks={artworks}
+            selectedArtworkId={selectedArtwork?.id ?? "art-001"}
+            onSelectArtworkId={setSelectedArtworkId}
+            activePersona={activePersona}
+            onSwitchToJurorLens={() => void handleSelectPersona("juror")}
+            coiEdges={coiEdges}
+            coiClosure={coiClosure}
+            ballots={ballots}
+            onRefreshWorkspace={refreshWorkspace}
+            onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
+          />
+        )}
+
+        {activeSpace === "vault" && (
+          <ArtVaultSpace
+            artworks={artworks}
+            placements={parsedPlacements}
+            selectedArtworkId={selectedArtwork?.id ?? "art-001"}
+            onSelectAnchorId={setSelectedArtworkId}
+            onHangArtworkAndVisitRoom={handleHangVaultArtwork}
+            onJumpToRoomArtwork={(id) => {
+              setSelectedArtworkId(id);
+              setActiveSpace("room");
+              setIsPlacardOpen(true);
+            }}
+            onOpenSubmissionDrawer={() => setIsSubmissionOpen(true)}
+            onTestLoanOverlapGuard={async () => {
+              await handleTestLoanConflict();
+              setIsProofDrawerOpen(true);
+            }}
+          />
+        )}
+
+        {activeSpace === "install" && (
+          <InstallAndValueSpace
+            artworksById={artworksById}
+            placements={parsedPlacements}
+            spotlights={spotlights}
+            selectedArtworkId={selectedArtwork?.id ?? "art-001"}
+            onSelectArtworkId={setSelectedArtworkId}
+            onPrintBlueprint={() => window.print()}
+            onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
+          />
+        )}
       </main>
 
-      {/* Dedicated 1-Page Landscape Print Work Order for Maintenance & Electricians */}
-      <PrintBlueprintSheet
-        placements={parsedPlacements}
-        artworksById={artworksById}
-        diagnosticsByPlacement={diagnosticsByPlacement}
-        spotlights={spotlights}
-        sandboxId={sandboxId}
+      {/* Tactile Floating 4-Space Bottom Studio Dock */}
+      <StudioDock
+        activeSpace={activeSpace}
+        onSelectSpace={(sp) => {
+          setActiveSpace(sp);
+          if (sp !== "room") setIsPlacardOpen(false);
+        }}
+        roomAttentionCount={roomHealth.totalAttention}
+        eligibleJuryCount={eligibleJuryCount}
       />
 
+      {/* Slide-Over Curatorial Placard & Interactive Paper-Fade Time-Lapse */}
+      <ArtworkCompanionDrawer
+        isOpen={isPlacardOpen && activeSpace === "room"}
+        artwork={selectedArtwork}
+        placement={selectedPlacement}
+        diagnostics={selectedDiagnostics}
+        activePersona={activePersona}
+        onClose={() => setIsPlacardOpen(false)}
+        onQuickFixArtwork={(id) => void handleQuickFixArtwork(id)}
+        onOpenVisitorPov={(id, mode) => {
+          setSelectedArtworkId(id);
+          setPovState({ open: true, mode });
+        }}
+        onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
+      />
+
+      {/* First-Person Visitor Sightline & Specular Glass Glare Simulator */}
+      <VisitorPovModal
+        isOpen={povState.open}
+        initialMode={povState.mode}
+        artwork={selectedArtwork}
+        placement={selectedPlacement}
+        diagnostics={selectedDiagnostics}
+        onClose={() => setPovState((s) => ({ ...s, open: false }))}
+        onHarmonizeArtwork={(id) => void handleQuickFixArtwork(id)}
+      />
+
+      {/* Open-Call Artist Intake Companion Drawer */}
+      <ArtistSubmissionDrawer
+        isOpen={isSubmissionOpen}
+        activePersona={activePersona}
+        onClose={() => setIsSubmissionOpen(false)}
+        onSubmitted={async (newId) => {
+          await refreshWorkspace();
+          setSelectedArtworkId(newId);
+        }}
+        onSwitchToJurorToVerifySeal={() => {
+          void handleSelectPersona("juror");
+          setActiveSpace("jury");
+        }}
+        onSwitchToArtistMaya={() => void handleSelectPersona("artist")}
+      />
+
+      {/* On-Demand Live AWS PostgreSQL 17 & RLS Ledger Drawer */}
+      <DatabaseProofDrawer
+        isOpen={isProofDrawerOpen}
+        onClose={() => setIsProofDrawerOpen(false)}
+        isLiveAws={isLiveAws}
+        isBackendConfigured={isBackendConfigured}
+        sandboxId={sandboxId}
+        activePersona={activePersona}
+        wireLogs={wireLogs}
+        onRefreshWorkspace={refreshWorkspace}
+        onTestHaloCollision={handleTestHaloCollision}
+        onTestLoanConflict={handleTestLoanConflict}
+        onTestForgedCoiVote={handleTestForgedCoiVote}
+      />
+
+      {/* Managed Better Auth Account Modal */}
       <AuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
@@ -589,6 +797,15 @@ export function SalonPactWorkbench() {
           setActivePersona(u ? "custom" : "anon");
           void refreshWorkspace();
         }}
+      />
+
+      {/* Landscape 1-Page Crew Installation Print Work Order */}
+      <PrintBlueprintSheet
+        placements={parsedPlacements}
+        artworksById={artworksById}
+        diagnosticsByPlacement={diagnosticsByPlacement}
+        spotlights={spotlights}
+        sandboxId={sandboxId}
       />
     </div>
   );

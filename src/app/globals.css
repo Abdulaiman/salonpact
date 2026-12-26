@@ -1,90 +1,167 @@
 @import "tailwindcss";
 
+:root {
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-velvet: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-cushion-rebound: cubic-bezier(0.22, 1.38, 0.36, 1);
+  --ease-pickup: cubic-bezier(0.18, 0.89, 0.32, 1.12);
+}
+
 :root,
 [data-theme="light"] {
-  --bg-canvas: #f5f2ea;
-  --bg-surface: #ffffff;
-  --bg-surface-subtle: #faf8f3;
-  --bg-elevated: #efeae0;
-  --border-subtle: #e2dcd0;
-  --border-strong: #c8c0b0;
-  --text-primary: #171614;
-  --text-secondary: #4f4b44;
-  --text-muted: #7d776d;
-  --accent-primary: #184e77;
-  --accent-primary-fg: #ffffff;
-  --accent-soft: #e6f0f7;
-  --accent-brass: #a16207;
-  --accent-brass-soft: #fef3c7;
-  --safe-fg: #0f766e;
-  --safe-bg: #ecfdf5;
-  --safe-border: #99f6e4;
-  --hazard-fg: #be123c;
-  --hazard-bg: #fff1f2;
-  --hazard-border: #fecdd3;
-  --warn-fg: #b45309;
-  --warn-bg: #fffbeb;
-  --warn-border: #fde68a;
+  /* Sunlit Travertine Museum & 8-Ply Cotton Rag */
+  --bg-canvas: #f3eee4;
+  --bg-canvas-wash: radial-gradient(
+    120% 70% at 50% 0%,
+    #faf7f0 0%,
+    #f3eee4 62%,
+    #eae3d5 100%
+  );
+  --bg-surface: #fcfbf8;
+  --bg-surface-subtle: #ede7dc;
+  --bg-elevated: #e4ddd0;
+  --bg-glass-dock: rgba(252, 251, 248, 0.82);
+  --bg-code-drawer: #f5f1e8;
 
-  /* Gallery Architectural Elevation Tokens — Daylight Limestone Gallery */
-  --wall-upper: #eee9de;
-  --wall-lower: #e2dbd0;
-  --wall-grid: rgba(95, 86, 72, 0.08);
-  --wall-track: #262523;
-  --wall-floor: #c5ae8e;
-  --wall-plinth: #dfd8ca;
-  --beam-stop-0: rgba(255, 244, 206, 0.62);
-  --beam-stop-1: rgba(255, 238, 186, 0.22);
-  --beam-stop-2: rgba(255, 238, 186, 0);
-  --frame-wood: #2b2520;
-  --frame-mat: #fbf9f4;
-  --silhouette-fill: rgba(24, 78, 119, 0.16);
-  --silhouette-stroke: rgba(24, 78, 119, 0.52);
-  --code-bg: #f8f6f0;
-  --shadow-card: 0 1px 3px rgba(23, 22, 20, 0.05), 0 8px 24px -12px rgba(23, 22, 20, 0.08);
+  --border-subtle: rgba(112, 98, 78, 0.16);
+  --border-strong: rgba(96, 83, 64, 0.3);
+  --border-brass: rgba(154, 107, 47, 0.38);
+  --bevel-highlight: inset 0 1px 0 rgba(255, 254, 250, 0.92);
+
+  --text-primary: #1b1916;
+  --text-secondary: #4e483f;
+  --text-muted: #7c7468;
+
+  --accent-primary: #1b4366;
+  --accent-primary-fg: #fcfbf8;
+  --accent-soft: rgba(27, 67, 102, 0.09);
+
+  --accent-brass: #9a6b2f;
+  --accent-brass-bright: #b8843e;
+  --accent-brass-soft: rgba(154, 107, 47, 0.12);
+
+  --safe-fg: #235e4e;
+  --safe-bg: #eaf3ee;
+  --safe-border: rgba(35, 94, 78, 0.26);
+
+  --hazard-fg: #ae432b;
+  --hazard-bg: #fbf0ec;
+  --hazard-border: rgba(174, 67, 43, 0.28);
+
+  --warn-fg: #945914;
+  --warn-bg: #faf2e4;
+  --warn-border: rgba(148, 89, 20, 0.28);
+
+  /* Architectural Gallery Room Tokens — Daylight */
+  --ceiling-near: #e7e0d3;
+  --ceiling-far: #dbd2c2;
+  --cove-shadow: rgba(24, 20, 15, 0.22);
+  --return-wall-outer: #e4dccd;
+  --return-wall-inner: #dad1c0;
+  --wall-upper: #f2ede3;
+  --wall-mid: #ebe4d7;
+  --wall-lower: #dfd6c6;
+  --wall-vignette: rgba(36, 29, 21, 0.07);
+  --wall-ashlar: rgba(92, 80, 62, 0.055);
+  --wall-plinth: #d7cebe;
+  --wall-reglet: rgba(28, 24, 19, 0.34);
+  --floor-near: #bfa582;
+  --floor-far: #d5c1a3;
+  --floor-plank-line: rgba(84, 65, 42, 0.16);
+  --placard-bg: #faf7f0;
+  --placard-ink: rgba(45, 40, 34, 0.42);
+
+  --beam-stop-0: rgba(255, 242, 198, 0.62);
+  --beam-stop-1: rgba(255, 231, 168, 0.24);
+  --beam-stop-2: rgba(255, 231, 168, 0);
+
+  --grain-opacity: 0.022;
+  --code-bg: #f4efe5;
+
+  --shadow-card:
+    0 1px 2px rgba(27, 25, 22, 0.04),
+    0 10px 28px -12px rgba(27, 25, 22, 0.09);
+  --shadow-dock:
+    0 14px 36px -12px rgba(27, 25, 22, 0.14),
+    0 2px 6px rgba(27, 25, 22, 0.05);
 }
 
 [data-theme="dark"] {
-  --bg-canvas: #0b0d12;
-  --bg-surface: #12161f;
-  --bg-surface-subtle: #171c27;
-  --bg-elevated: #1e2433;
-  --border-subtle: #252c3d;
-  --border-strong: #384259;
-  --text-primary: #f3f0e8;
-  --text-secondary: #b3aea2;
-  --text-muted: #7c786e;
-  --accent-primary: #5fa8d3;
-  --accent-primary-fg: #081119;
-  --accent-soft: rgba(95, 168, 211, 0.15);
-  --accent-brass: #f59e0b;
-  --accent-brass-soft: rgba(245, 158, 11, 0.15);
-  --safe-fg: #2dd4bf;
-  --safe-bg: rgba(20, 184, 166, 0.13);
-  --safe-border: rgba(45, 212, 191, 0.34);
-  --hazard-fg: #fb7185;
-  --hazard-bg: rgba(244, 63, 94, 0.15);
-  --hazard-border: rgba(251, 113, 133, 0.38);
-  --warn-fg: #fbbf24;
-  --warn-bg: rgba(245, 158, 11, 0.14);
-  --warn-border: rgba(251, 191, 36, 0.36);
+  /* Intimate Evening Exhibition Opening */
+  --bg-canvas: #11100e;
+  --bg-canvas-wash: radial-gradient(
+    110% 65% at 50% 0%,
+    #1c1915 0%,
+    #11100e 68%,
+    #0c0b09 100%
+  );
+  --bg-surface: #191714;
+  --bg-surface-subtle: #141210;
+  --bg-elevated: #23201b;
+  --bg-glass-dock: rgba(25, 23, 20, 0.82);
+  --bg-code-drawer: #0e0d0b;
 
-  /* Gallery Architectural Elevation Tokens — After-Hours Conservation Vault */
-  --wall-upper: #181d28;
-  --wall-lower: #10141c;
-  --wall-grid: rgba(255, 255, 255, 0.045);
-  --wall-track: #090b0f;
-  --wall-floor: #231b14;
-  --wall-plinth: #1d222f;
-  --beam-stop-0: rgba(253, 211, 106, 0.42);
-  --beam-stop-1: rgba(251, 191, 36, 0.14);
-  --beam-stop-2: rgba(251, 191, 36, 0);
-  --frame-wood: #d6c5a9;
-  --frame-mat: #efeade;
-  --silhouette-fill: rgba(95, 168, 211, 0.17);
-  --silhouette-stroke: rgba(95, 168, 211, 0.58);
-  --code-bg: #0d1017;
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 28px -10px rgba(0, 0, 0, 0.5);
+  --border-subtle: rgba(236, 222, 196, 0.1);
+  --border-strong: rgba(214, 184, 132, 0.23);
+  --border-brass: rgba(212, 168, 87, 0.36);
+  --bevel-highlight: inset 0 1px 0 rgba(255, 244, 224, 0.06);
+
+  --text-primary: #f4efe6;
+  --text-secondary: #b7afa0;
+  --text-muted: #7f776b;
+
+  --accent-primary: #88b2d6;
+  --accent-primary-fg: #10161d;
+  --accent-soft: rgba(136, 178, 214, 0.14);
+
+  --accent-brass: #d4a857;
+  --accent-brass-bright: #e5bc6e;
+  --accent-brass-soft: rgba(212, 168, 87, 0.14);
+
+  --safe-fg: #72c5a8;
+  --safe-bg: rgba(66, 150, 122, 0.14);
+  --safe-border: rgba(114, 197, 168, 0.28);
+
+  --hazard-fg: #e4876d;
+  --hazard-bg: rgba(196, 86, 58, 0.15);
+  --hazard-border: rgba(228, 135, 109, 0.32);
+
+  --warn-fg: #e4b464;
+  --warn-bg: rgba(208, 152, 60, 0.14);
+  --warn-border: rgba(228, 180, 100, 0.3);
+
+  /* Architectural Gallery Room Tokens — Evening Opening */
+  --ceiling-near: #12100e;
+  --ceiling-far: #0b0a08;
+  --cove-shadow: rgba(0, 0, 0, 0.78);
+  --return-wall-outer: #161411;
+  --return-wall-inner: #100e0c;
+  --wall-upper: #23201b;
+  --wall-mid: #1a1815;
+  --wall-lower: #13110f;
+  --wall-vignette: rgba(0, 0, 0, 0.45);
+  --wall-ashlar: rgba(244, 234, 214, 0.032);
+  --wall-plinth: #1c1916;
+  --wall-reglet: rgba(0, 0, 0, 0.85);
+  --floor-near: #17120e;
+  --floor-far: #261e17;
+  --floor-plank-line: rgba(212, 168, 87, 0.08);
+  --placard-bg: #27231e;
+  --placard-ink: rgba(235, 224, 204, 0.42);
+
+  --beam-stop-0: rgba(255, 214, 136, 0.46);
+  --beam-stop-1: rgba(238, 178, 88, 0.16);
+  --beam-stop-2: rgba(238, 178, 88, 0);
+
+  --grain-opacity: 0.032;
+  --code-bg: #0e0d0b;
+
+  --shadow-card:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 18px 38px -12px rgba(0, 0, 0, 0.62);
+  --shadow-dock:
+    0 18px 44px -10px rgba(0, 0, 0, 0.74),
+    0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -100,25 +177,89 @@
 }
 
 body {
+  background: var(--bg-canvas-wash);
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  transition: background-color 180ms ease, color 180ms ease;
+  transition:
+    background-color 240ms var(--ease-velvet),
+    color 240ms var(--ease-velvet);
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+[data-theme="dark"] body::before {
+  mix-blend-mode: soft-light;
+}
+
+/* Vernissage House-Lights Dimmer View Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Editorial Three-Voice Typography */
 .font-editorial {
   font-family: var(--font-cormorant), Georgia, serif;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
 }
 
-.font-mono-tabular {
+.type-exhibition-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+  font-feature-settings: "liga" 1, "dlig" 1, "kern" 1;
+}
+
+.type-artwork-title {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.14;
+}
+
+.type-artist-italic {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.32;
+  color: var(--text-secondary);
+}
+
+.type-section-eyebrow {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--text-muted);
+}
+
+.font-mono-tabular,
+.type-caliper-mono {
   font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
 }
 
+/* Matboard & Glassmorphic Surfaces */
 .surface-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), var(--bevel-highlight);
 }
 
 .surface-subtle {
@@ -126,40 +267,136 @@ body {
   border: 1px solid var(--border-subtle);
 }
 
-@keyframes springRebound {
+.surface-floating-dock {
+  background-color: var(--bg-glass-dock);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-dock), var(--bevel-highlight);
+}
+
+/* Frame Pickup, Pendulum Swing, Cushioned Rebound & Harmonizing Choreography */
+.gallery-frame-visual {
+  transform-box: fill-box;
+  transform-origin: 50% 12%;
+  transition: transform 240ms var(--ease-pickup);
+  will-change: transform;
+}
+
+.gallery-frame-visual[data-dragging="true"] {
+  transform: translateY(-14px) scale(1.026) rotate(var(--drag-tilt, 0deg));
+  transition: transform 65ms linear;
+}
+
+.spotlight-beam-group {
+  transition: opacity 280ms var(--ease-silk);
+}
+
+svg[data-harmonizing="true"] .spotlight-beam-group,
+svg[data-harmonizing="true"] .gallery-frame-node {
+  transition:
+    opacity 540ms var(--ease-silk),
+    transform 560ms var(--ease-silk);
+}
+
+@keyframes cushionedFrameRebound {
   0% {
-    transform: translateX(0);
+    transform: translateX(0) scale(1);
   }
-  20% {
-    transform: translateX(-14px);
+  24% {
+    transform: translateX(var(--rebound-dx, -20px)) scale(0.992);
+  }
+  58% {
+    transform: translateX(calc(var(--rebound-dx, -20px) * -0.28)) scale(1.004);
+  }
+  82% {
+    transform: translateX(calc(var(--rebound-dx, -20px) * 0.08)) scale(1);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-cushioned-rebound,
+.animate-spring-rebound {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cushionedFrameRebound 520ms var(--ease-cushion-rebound);
+}
+
+@keyframes magneticRailPulse {
+  0% {
+    stroke-width: 6;
+    stroke-opacity: 0.85;
   }
   45% {
-    transform: translateX(10px);
-  }
-  70% {
-    transform: translateX(-5px);
+    stroke-width: 22;
+    stroke-opacity: 0.32;
   }
   100% {
-    transform: translateX(0);
+    stroke-width: 6;
+    stroke-opacity: 0;
   }
 }
 
-.animate-spring-rebound {
-  animation: springRebound 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+.animate-rail-pulse {
+  animation: magneticRailPulse 460ms var(--ease-silk) forwards;
 }
 
-@keyframes pulseHazard {
+@keyframes softConservationBreath {
   0%,
   100% {
-    opacity: 0.92;
+    opacity: 0.36;
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.16;
   }
 }
 
-.animate-hazard-pulse {
-  animation: pulseHazard 1.8s ease-in-out infinite;
+.animate-aura-breath {
+  animation: softConservationBreath 3.4s ease-in-out infinite;
+}
+
+@keyframes velvetUnveil {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-velvet-enter {
+  animation: velvetUnveil 320ms var(--ease-silk) both;
+}
+
+/* Knurled Brass Gallery Dimmer Range Input */
+input[type="range"].brass-dimmer {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+input[type="range"].brass-dimmer::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--accent-brass);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].brass-dimmer::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
 }
 
 /* Clean Print Stylesheet for 1-Page Handyman Drill, Nail-Hook & Dimmer Blueprint */
@@ -176,6 +413,10 @@ body {
   body {
     background: #ffffff !important;
     color: #000000 !important;
+  }
+
+  body::before {
+    display: none !important;
   }
 
   .no-print {
