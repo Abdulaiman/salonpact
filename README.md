@@ -99,7 +99,7 @@ SalonPact runs on AWS Amplify Gen 3's **Basic Plan (`$0/mo`)** with `maxBackendC
 
 | Resource | Measured SalonPact Usage | Amplify Gen 3 Basic Plan (`$0/mo`) Allowance |
 |---|---|---|
-| **Backend Compute (Build + Testing)** | **`1.49 BCU-hours`** | `100 BCU-hours / month` |
+| **Backend Compute (Build + Testing)** | **`2.02 BCU-hours`** | `100 BCU-hours / month` |
 | **PostgreSQL 17 Storage (600-Work Seeded Vault)** | **`~18 MB`** | `1 GB` per branch |
 | **Frontend & Data API Hosting** | Static `○ /` prerender + direct browser-to-PostgREST `/rest` | Included in Basic Plan (`$0/mo`); busier galleries can upgrade to Pro (`$20/mo`) |
 
