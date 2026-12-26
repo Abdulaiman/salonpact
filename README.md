@@ -21,13 +21,13 @@ Because those three systems do not share one database record, galleries routinel
 - **Wheelchair Inaccessibility & Glass Glare:** Frames hung at traditional `60"–67"` standing centerlines sit above a comfortable `43"` seated wheelchair + `57"` standing shared sightline, causing upward neck strain and specular glass glare.
 - **Drilled-Plaster Mistakes & Double-Booked Loans:** Crews drill into plaster with `<6"` (`150mm`) frame clearance or discover on install morning that a piece was loaned to two overlapping exhibitions.
 
-**SalonPact unifies all three workflows into one exhibition studio backed by a single AWS Amplify Gen 3 Managed PostgreSQL 17 kernel** *(seeded with 600 public-domain/demo artworks for instant zero-login inspection)*.
+**SalonPact unifies all three workflows into one exhibition studio backed by a single AWS Amplify Gen 3 Managed PostgreSQL 17 kernel** *(seeded with 600 demo artworks for instant zero-login inspection)*.
 
 ---
 
 ## 30-Second Studio Walkthrough (Zero Login Wall, Sunlit Gallery & Evening Opening Modes)
 
-Open the live URL (or `http://localhost:3000`). No account creation is required—the lifelike 3D-perspective `9.0m × 3.6m` North Travertine Exhibition Room loads cleanly in `<60ms` across **Sunlit Travertine Gallery** (Light) and **Intimate Evening Opening** (Dark) modes, organized across **four calm studio spaces** in the floating bottom dock (`Gallery Room`, `Blind Salon`, `Art Vault`, `Hanging Plan` — shortcuts `1`–`4`):
+Open the live URL (or `http://localhost:3000`). No account creation is required—the lifelike 3D-perspective `9.0m × 3.6m` North Travertine Exhibition Room loads immediately across **Sunlit Travertine Gallery** (Light) and **Intimate Evening Opening** (Dark) modes, organized across **four calm studio spaces** in the floating bottom dock (`Gallery Room`, `Blind Salon`, `Art Vault`, `Hanging Plan` — shortcuts `1`–`4`):
 
 1. **Step Inside the `Gallery Room` —Harmonize Lighting, Stroll Visitors & Inspect Paper Fade:**
    - Notice *Anna Atkins' 1853 Botanical Cyanotype (`No. 01`)* begins under overlapping rotating ceiling lamps `S1 + S2` at **`158.4 lx`** (`3.1×` over its `50 lx` archival cap) and **`66.5"` high** (`7"` above comfortable seated gaze).
