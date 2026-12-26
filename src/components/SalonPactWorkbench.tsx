@@ -51,6 +51,7 @@ import {
 import { StudioHeader } from "./chrome/StudioHeader";
 import { StudioDock } from "./chrome/StudioDock";
 import { CuratorialCompanionPill } from "./chrome/CuratorialCompanionPill";
+import { ExhibitionFoyerSpace } from "./spaces/ExhibitionFoyerSpace";
 import { GalleryRoomSpace } from "./spaces/GalleryRoomSpace";
 import { BlindJurySpace } from "./spaces/BlindJurySpace";
 import { ArtVaultSpace } from "./spaces/ArtVaultSpace";
@@ -111,8 +112,8 @@ export function SalonPactWorkbench() {
     getWireLogsServerSnapshot
   );
 
-  // Studio Navigation & Overlay Drawers (All closed on initial load for serene first glance!)
-  const [activeSpace, setActiveSpace] = useState<StudioSpaceId>("room");
+  // Studio Navigation & Overlay Drawers (Opens on serene 1-screen Exhibition Foyer visual hook; all drawers closed!)
+  const [activeSpace, setActiveSpace] = useState<StudioSpaceId>("foyer");
   const [isPlacardOpen, setIsPlacardOpen] = useState(false);
   const [isSubmissionOpen, setIsSubmissionOpen] = useState(false);
   const [isProofDrawerOpen, setIsProofDrawerOpen] = useState(false);
@@ -197,6 +198,8 @@ export function SalonPactWorkbench() {
         setIsSubmissionOpen(false);
         setIsProofDrawerOpen(false);
         setIsAuthModalOpen(false);
+      } else if (e.key === "0") {
+        setActiveSpace("foyer");
       } else if (e.key === "1") {
         setActiveSpace("room");
       } else if (e.key === "2") {
@@ -613,10 +616,31 @@ export function SalonPactWorkbench() {
         wireCount={wireLogs.length}
         hasRecentConflict={hasRecentConflict}
         onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
+        onGoToStory={() => {
+          setIsPlacardOpen(false);
+          setActiveSpace("foyer");
+        }}
       />
 
       {/* ACTIVE STUDIO SPACE STAGE */}
       <main className="no-print flex-1 flex flex-col">
+        {activeSpace === "foyer" && (
+          <ExhibitionFoyerSpace
+            artworksById={artworksById}
+            placements={parsedPlacements}
+            spotlights={spotlights}
+            luxIssueCount={roomHealth.luxIssues}
+            heightIssueCount={roomHealth.heightIssues}
+            isLiveAws={isLiveAws}
+            onEnterSpace={(sp) => setActiveSpace(sp)}
+            onEnterBlindSalonAsJuror={() => {
+              void handleSelectPersona("juror");
+              setActiveSpace("jury");
+            }}
+            onOpenProofDrawer={() => setIsProofDrawerOpen(true)}
+          />
+        )}
+
         {activeSpace === "room" && (
           <div className="flex-1 max-w-[1640px] w-full mx-auto px-3 sm:px-6 pt-3 pb-24 flex flex-col justify-between gap-3">
             <GalleryRoomSpace

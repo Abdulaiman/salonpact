@@ -1,6 +1,6 @@
 import { ArtworkRecord } from "./photometry";
 
-export type StudioSpaceId = "room" | "jury" | "vault" | "install";
+export type StudioSpaceId = "foyer" | "room" | "jury" | "vault" | "install";
 
 export type FrameStyleKind =
   | "maple-rag-glazed"

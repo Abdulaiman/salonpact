@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Compass, EyeOff, Frame, Layers } from "lucide-react";
+import { Compass, EyeOff, Frame, Layers, Sparkles } from "lucide-react";
 import { StudioSpaceId } from "@/lib/curatorial-formatting";
 
 interface StudioDockProps {
@@ -26,6 +26,15 @@ export function StudioDock({
     badge?: string;
     badgeTone?: "warn" | "safe" | "neutral";
   }> = [
+    {
+      id: "foyer",
+      label: "The Story",
+      shortLabel: "Story",
+      keyNum: "0",
+      icon: <Sparkles className="w-4 h-4" />,
+      badge: "-$10.6k",
+      badgeTone: "safe",
+    },
     {
       id: "room",
       label: "Gallery Room",

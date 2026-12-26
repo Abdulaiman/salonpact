@@ -28,6 +28,7 @@ interface StudioHeaderProps {
   wireCount: number;
   hasRecentConflict: boolean;
   onOpenProofDrawer: () => void;
+  onGoToStory?: () => void;
 }
 
 const STUDIO_LENSES: Array<{
@@ -74,6 +75,7 @@ export function StudioHeader({
   wireCount,
   hasRecentConflict,
   onOpenProofDrawer,
+  onGoToStory,
 }: StudioHeaderProps) {
   const [mobileLensOpen, setMobileLensOpen] = useState(false);
 
@@ -105,7 +107,12 @@ export function StudioHeader({
     >
       <div className="max-w-[1640px] h-full mx-auto px-3.5 sm:px-6 flex items-center justify-between gap-3 flex-nowrap">
         {/* Left: Editorial Wordmark & Quiet Room Context */}
-        <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+        <button
+          type="button"
+          onClick={onGoToStory}
+          title="Return to The Story & Savings Overview (0)"
+          className="flex items-center gap-2.5 min-w-0 shrink-0 text-left cursor-pointer hover:opacity-85 transition-opacity"
+        >
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center border shrink-0"
             style={{
@@ -127,7 +134,7 @@ export function StudioHeader({
               Spring ’27 Salon · North Limestone Gallery
             </span>
           </div>
-        </div>
+        </button>
 
         {/* Center: Desktop Unified Studio Perspective Capsule (>=1120px) */}
         <div className="hidden lg:flex items-center gap-2">
