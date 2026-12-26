@@ -32,7 +32,7 @@ export function StudioDock({
       shortLabel: "Story",
       keyNum: "0",
       icon: <Sparkles className="w-4 h-4" />,
-      badge: "-$11k",
+      badge: "-$10.4k",
       badgeTone: "safe",
     },
     {

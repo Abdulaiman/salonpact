@@ -53,10 +53,10 @@ export function InstallAndValueSpace({
     [placements]
   );
 
-  // Studio Consolidation Economics
+  // Studio Consolidation Economics (Published annual category rates: $1,530/seat lighting CAD)
   const openCallCost = showsPerYear >= 6 ? 5400 : 3900;
   const inventoryCost = 2160;
-  const cadCost = cadSeats * 1836;
+  const cadCost = cadSeats * 1530;
   const legacyTotal = openCallCost + inventoryCost + cadCost;
   const salonPactCost = showsPerYear <= 3 ? 0 : 240;
   const annualSaved = Math.max(0, legacyTotal - salonPactCost);
@@ -387,17 +387,17 @@ export function InstallAndValueSpace({
             <div className="space-y-2 text-xs">
               {[
                 {
-                  name: "Open-Call Jury Portal (e.g., Submittable)",
+                  name: "Open-Call Jury & Submission Portal",
                   pain: "Lacks 2-hop studio conflict shielding",
                   cost: `$${openCallCost.toLocaleString()}/yr`,
                 },
                 {
-                  name: "Consignment & Reserve Database (e.g., Artlogic)",
+                  name: "Consignment & Collection Price CRM",
                   pain: "Disconnected from room layout & blind judging",
                   cost: `$${inventoryCost.toLocaleString()}/yr`,
                 },
                 {
-                  name: `Room & Lighting CAD (${cadSeats} Vectorworks seats)`,
+                  name: `2D/3D Room & Lighting CAD (${cadSeats} annual seats @ $1,530)`,
                   pain: "Blind to paper fragility & seated wheelchair gaze",
                   cost: `$${cadCost.toLocaleString()}/yr`,
                 },

@@ -10,18 +10,18 @@
 
 ## What SalonPact Does (In Plain English)
 
-Every year, tens of thousands of university art galleries, photography societies, museum teaching collections, and artist cooperatives run open-call exhibitions. Today, they are forced to pay **$5,000–$14,000/year** across **three completely disconnected software subscriptions**:
+University art galleries, photography societies, museum teaching collections, and artist cooperatives run recurring juried exhibitions where artists submit works, guest judges vote, curators manage private consignment prices, and preparator crews hang frames and aim spotlights. Today, those workflows typically sit in **three disconnected tool categories**:
 
-1. **Contest & Jury Voting Portal** (*Submittable / CaFÉ* — **$3,900–$5,400/yr**): Collects artist submissions and star ratings, **but cannot automatically detect 2-hop conflicts of interest** (for example, when a judge co-advises a studio partner of an applicant) and leaks metadata through application middleware.
-2. **Collector & Consignment Price Database** (*Artlogic / Artwork Archive* — **$2,160/yr**): Stores artists' legal names, private collector home addresses, insurance appraisals, and secret minimum reserve prices (e.g., `$18,500`), **completely isolated from the room layout**.
-3. **2D/3D Room & Lighting CAD** (*Vectorworks Spotlight / SketchUp* — **$1,836–$3,672/yr**): Plans physical wall placement and ceiling spotlights, **but knows nothing about each painting's material fragility or jury status**.
+1. **Open-Call Contest & Jury Voting Portal** (~`$3,900–$5,400/yr` for multi-show institutional tiers): Collects artist submissions and star ratings, **but cannot automatically detect 2-hop conflicts of interest** (for example, when a judge co-advises a studio partner of an applicant) and leaves physical dimensions in flat spreadsheets.
+2. **Collector & Consignment Price CRM** (~`$2,160/yr`): Stores artists' legal names, private collector home addresses, insurance appraisals, and secret minimum reserve prices (e.g., `$18,500`), **completely isolated from the room layout**.
+3. **2D/3D Room & Lighting CAD** (`$1,530/yr` per annual seat; `$3,060/yr` for 2 seats): Plans physical wall placement and ceiling spotlights, **but knows nothing about each painting's material fragility or jury status**.
 
-Because those three spreadsheets and tools never talk to one another, galleries routinely suffer three expensive physical and ethical failures:
-- **Spotlight Bleaching ($10k–$70k insurance losses):** Fragile watercolors, 19th-century cyanotypes, and mulberry woodblocks (`max 50 Lux` under `CIE 157:2004 / ISO 11799`) get hung under overlapping `158+ Lux` ceiling beams and permanently fade in 6 weeks.
-- **Wheelchair Inaccessibility:** Frames get hung at a traditional `60"–67"` standing height instead of the universal `43"` seated wheelchair + `57"` standing comfort zone, causing severe neck strain and glass glare for wheelchair visitors.
-- **Drilled-Plaster Mistakes & Double-Booked Loans:** Maintenance crews drill into plaster with `<6"` (`150mm`) frame clearance or discover on install morning that a painting was already promised to an overlapping gallery alcove.
+Because those three systems do not share one database record, galleries routinely face avoidable failures:
+- **Spotlight Bleaching on Works on Paper:** Light-sensitive watercolors, 19th-century cyanotypes, and woodblocks (`max 50 Lux` under `CIE 157:2004 / ISO 11799`) get hung under overlapping `150+ Lux` ceiling beams and suffer permanent photochemical fading.
+- **Wheelchair Inaccessibility & Glass Glare:** Frames hung at traditional `60"–67"` standing centerlines sit above a comfortable `43"` seated wheelchair + `57"` standing shared sightline, causing upward neck strain and specular glass glare.
+- **Drilled-Plaster Mistakes & Double-Booked Loans:** Crews drill into plaster with `<6"` (`150mm`) frame clearance or discover on install morning that a piece was loaned to two overlapping exhibitions.
 
-**SalonPact replaces all three subscriptions with one zero-friction architectural workbench backed by a single AWS Amplify Gen 3 Managed PostgreSQL 17 kernel.**
+**SalonPact unifies all three workflows into one exhibition studio backed by a single AWS Amplify Gen 3 Managed PostgreSQL 17 kernel** *(seeded with 600 public-domain/demo artworks for instant zero-login inspection)*.
 
 ---
 
@@ -89,19 +89,19 @@ flowchart LR
 | **2. Cross-Show Loan Protection** | `EXCLUDE USING gist (sandbox_id WITH =, artwork_id WITH =, show_dates WITH &&)` | Prevents double-booking `ART-015` across overlapping `daterange` exhibitions (`HTTP 409 WRITE_CONFLICT`). |
 | **3. 2-Hop Conflict-of-Interest Recusal** | `WITH RECURSIVE ... CYCLE` + PG17-exclusive `MERGE ... WHEN NOT MATCHED BY SOURCE ... RETURNING merge_action()` | Computes 1-hop advisor & 2-hop shared-studio conflicts in `~2.4ms` and hides conflicted works from jurors at the SQL kernel. |
 | **4. Double-Blind Price & Identity Scrubbing** | `1:1` `artwork_sealed_consignment` table + role-scoped `(select auth.uid())` RLS policies | Single PostgREST `select=...,artwork_sealed_consignment(*)` query returns full appraisals to Curator, own-only to Artist, and `null` to Jurors & `anon`. |
-| **5. `<9ms` Conservation & Harmony Auto-Hang** | `int4multirange` interval subtraction + 3D inverse-square cosine lux (`compute_point_lux`) + `halfvec(256)` HNSW | Packs the wall along the `49.2"` universal wheelchair sightline with `0` `CIE 157` paper-fade breaches and smooth color transitions. |
+| **5. `<250ms` Conservation & Harmony Auto-Hang** | `int4multirange` interval subtraction + 3D inverse-square cosine lux (`compute_point_lux`) + `halfvec(256)` HNSW | Packs the wall along the `49.2"` universal wheelchair sightline (`~230ms` SQL execution on 1 BCU) with `0` `CIE 157` paper-fade breaches and smooth color transitions. |
 
 ---
 
-## Unit Economics & SaaS Consolidation Model
+## Running Costs on AWS Amplify Gen 3
 
-SalonPact aligns directly with AWS Amplify Gen 3's flat-rate pricing tiers (`maxBackendCapacityUnits: 1` hard-caps compute overages at `$0.00`):
+SalonPact runs on AWS Amplify Gen 3's **Basic Plan (`$0/mo`)** with `maxBackendCapacityUnits: 1` capping database compute overages at `$0.00`:
 
-| Tier | Monthly Price | Target Customer | Legacy Tools Replaced | AWS Amplify Gen 3 Backing & Margin |
-|---|---|---|---|---|
-| **Community Co-op** | **$0 / mo** | Artist-run spaces & student MFA shows (≤3 shows/yr) | Spreadsheets + manual tape-measure layouts | Runs within Amplify Gen 3 **Basic Plan ($0/mo)** (`$0` overage cap, static `○` hosting, `<16 MB` ring-buffer DB). |
-| **University & Teaching Gallery** | **$20 / mo** | University galleries & photo societies (unlimited open calls, 15 blind jurors) | Submittable + Artlogic + 1 CAD seat (**Saves ~$9,000/yr**) | Maps to Amplify Gen 3 **Pro Plan ($20/mo)** (`$15` included usage credits cover `~250` active curatorial hours/mo). |
-| **Museum & Multi-Wing Study Vault** | **$45 / mo** | Regional museums & multi-alcove paper vaults (custom domains, WAF logs, 5,000+ works) | Enterprise Jury + Collection + 2 Vectorworks seats (**Saves ~$12,600/yr**) | **>55% gross margin** after Amplify Gen 3 Pro plan + active Postgres BCU compute. |
+| Resource | Measured SalonPact Usage | Amplify Gen 3 Basic Plan (`$0/mo`) Allowance |
+|---|---|---|
+| **Backend Compute (Build + Testing)** | **`1.49 BCU-hours`** | `100 BCU-hours / month` |
+| **PostgreSQL 17 Storage (600-Work Seeded Vault)** | **`~18 MB`** | `1 GB` per branch |
+| **Frontend & Data API Hosting** | Static `○ /` prerender + direct browser-to-PostgREST `/rest` | Included in Basic Plan (`$0/mo`); busier galleries can upgrade to Pro (`$20/mo`) |
 
 ---
 
@@ -140,3 +140,9 @@ aws login
 npm run build
 aws amplifygen3 deploy --region us-east-1
 ```
+
+---
+
+## License
+
+Released under the OSI-approved [MIT License](LICENSE).

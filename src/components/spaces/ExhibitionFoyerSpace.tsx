@@ -86,7 +86,7 @@ export function ExhibitionFoyerSpace({
                 }}
               >
                 <DollarSign className="w-3.5 h-3.5" />
-                <span>SAVES ORGANIZERS $10,992 / YR + 45 HRS / SHOW</span>
+                <span>CONSOLIDATES ~$10,380 / YR IN SEPARATE GALLERY TOOLS</span>
               </span>
               <span
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide border"
@@ -97,20 +97,20 @@ export function ExhibitionFoyerSpace({
                 }}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>SAVES ARTISTS $35–$50 ENTRY PORTAL FEES</span>
+                <span>$0 ARTIST ENTRY PORTAL CUT · SEEDED DEMO STUDIO</span>
               </span>
             </div>
 
             <h1 className="type-exhibition-title text-2xl sm:text-[1.92rem] leading-[1.14]">
               Running an art exhibition is like running a physical tech
-              conference—except organizers pay{" "}
-              <span style={{ color: "var(--accent-brass)" }}>$11,232/year</span>{" "}
-              across three disconnected tools because artists, blind judges, and
-              room planners couldn&apos;t share one database.
+              conference—except organizers juggle{" "}
+              <span style={{ color: "var(--accent-brass)" }}>~$10,620/year</span>{" "}
+              across three disconnected tool categories because artists, blind
+              judges, and room planners couldn&apos;t share one database.
             </h1>
           </div>
 
-          {/* 2. THE SOLUTION BRIDGE: HOW WE ACTUALLY SAVE THE $10,632/YR & 45 HOURS */}
+          {/* 2. THE SOLUTION BRIDGE: HOW ONE SHARED PG17 RECORD REPLACES ALL 3 SILOS */}
           <div
             className="p-3.5 sm:p-4 rounded-2xl border space-y-2"
             style={{
@@ -141,12 +141,11 @@ export function ExhibitionFoyerSpace({
               className="text-xs leading-relaxed"
               style={{ color: "var(--text-primary)" }}
             >
-              Instead of paying for 3 separate silos and spending{" "}
-              <strong>45 hours copying spreadsheets</strong> between them,
-              SalonPact stores each artwork{" "}
+              Instead of paying for 3 separate silos and manually copying
+              spreadsheets between them, SalonPact stores each artwork{" "}
               <strong>once inside AWS Amplify Gen 3 Managed PostgreSQL 17</strong>:
-              zero-seat-fee <strong>Better Auth</strong> lets all 145 artists,
-              guest judges, and curators sign into <strong>one flat-rate app</strong>,{" "}
+              zero-seat-fee <strong>Better Auth</strong> lets artists, guest
+              judges, and curators sign into <strong>one flat-rate app</strong>,{" "}
               <strong>Row-Level Security</strong> hides artist names &amp;
               secret prices per role at the SQL kernel, and dimensions + paper
               fragility captured at submission flow{" "}
@@ -193,7 +192,7 @@ export function ExhibitionFoyerSpace({
                     </span>
                   </div>
                   <div className="text-xs font-semibold leading-snug pt-0.5">
-                    Cancels Submittable Portal
+                    Replaces Open-Call Jury Portal
                   </div>
                   <p
                     className="text-[11px] leading-relaxed"
@@ -242,7 +241,7 @@ export function ExhibitionFoyerSpace({
                     </span>
                   </div>
                   <div className="text-xs font-semibold leading-snug pt-0.5">
-                    Cancels Artlogic Price DB
+                    Replaces Consignment Price CRM
                   </div>
                   <p
                     className="text-[11px] leading-relaxed"
@@ -287,11 +286,11 @@ export function ExhibitionFoyerSpace({
                       className="font-mono-tabular text-[11px] font-semibold line-through"
                       style={{ color: "var(--hazard-fg)" }}
                     >
-                      $3,672/yr
+                      $3,060/yr
                     </span>
                   </div>
                   <div className="text-xs font-semibold leading-snug pt-0.5">
-                    Cancels Vectorworks CAD
+                    Replaces 2D/3D Lighting CAD
                   </div>
                   <p
                     className="text-[11px] leading-relaxed"
@@ -685,25 +684,25 @@ export function ExhibitionFoyerSpace({
           {/* 3-Metric Hard Economic Impact Strip */}
           <div className="grid grid-cols-3 gap-2.5">
             <div className="surface-card rounded-2xl p-3.5">
-              <div className="type-section-eyebrow">3 Bills → 1 App</div>
+              <div className="type-section-eyebrow">3 Silos → 1 App</div>
               <div
                 className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5"
                 style={{ color: "var(--safe-fg)" }}
               >
-                $10,992/yr
+                ~$10,380/yr
               </div>
               <div
                 className="text-[11px] mt-0.5"
                 style={{ color: "var(--text-muted)" }}
               >
-                $11,232 → $20/mo flat
+                $10,620 → $0 Basic / $20 Pro
               </div>
             </div>
 
             <div className="surface-card rounded-2xl p-3.5">
-              <div className="type-section-eyebrow">Zero Re-Entry</div>
+              <div className="type-section-eyebrow">1-BCU PG17 Solve</div>
               <div className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5 flex items-baseline gap-1">
-                <span>45 hrs</span>
+                <span>&lt;250ms</span>
                 <Clock
                   className="w-3.5 h-3.5 inline"
                   style={{ color: "var(--accent-brass)" }}
@@ -713,23 +712,23 @@ export function ExhibitionFoyerSpace({
                 className="text-[11px] mt-0.5"
                 style={{ color: "var(--text-muted)" }}
               >
-                Saved per show (&lt;9ms SQL)
+                ~230ms live SQL auto-hang
               </div>
             </div>
 
             <div className="surface-card rounded-2xl p-3.5">
-              <div className="type-section-eyebrow">145 Users / $0 Tax</div>
+              <div className="type-section-eyebrow">Basic Plan Usage</div>
               <div
                 className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5"
                 style={{ color: "var(--accent-brass)" }}
               >
-                $0 Fees
+                $0 / mo
               </div>
               <div
                 className="text-[11px] mt-0.5"
                 style={{ color: "var(--text-muted)" }}
               >
-                + $42k paper-fade shield
+                50-lx &amp; 43″ ADA enforced
               </div>
             </div>
           </div>

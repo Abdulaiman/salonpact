@@ -916,7 +916,7 @@ export async function commitSpotlightUpdate(
 }
 
 /**
- * Invokes PostgreSQL 17 `rpc_auto_hang_wall` (<9ms int4multirange + CIE 157 + ADA + HNSW solver).
+ * Invokes PostgreSQL 17 `rpc_auto_hang_wall` (<250ms 1-BCU int4multirange + CIE 157 + ADA + HNSW solver).
  */
 export async function runAutoHangSolver(
   sandboxId: string,
