@@ -7,7 +7,6 @@ import {
   Clock,
   Database,
   DollarSign,
-  EyeOff,
   Frame,
   Layers,
   ShieldCheck,
