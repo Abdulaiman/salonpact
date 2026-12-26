@@ -3,6 +3,7 @@
 import React from "react";
 import {
   ArrowRight,
+  CheckCircle2,
   Clock,
   Database,
   DollarSign,
@@ -70,12 +71,12 @@ export function ExhibitionFoyerSpace({
   const isAtkinsOverexposed = atkinsLux > 50;
 
   return (
-    <section className="animate-velvet-enter flex-1 max-w-[1560px] w-full mx-auto px-4 sm:px-7 pt-4 pb-24 flex flex-col justify-center">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-stretch">
-        {/* LEFT COLUMN (7/12): THE INSTANT ENGINEER & ECONOMIC STORY */}
-        <div className="lg:col-span-7 surface-card rounded-3xl p-5 sm:p-7 flex flex-col justify-between gap-5">
-          <div className="space-y-3.5">
-            {/* Value & Artist Savings Pills */}
+    <section className="animate-velvet-enter flex-1 max-w-[1580px] w-full mx-auto px-4 sm:px-7 pt-3.5 pb-24 flex flex-col justify-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+        {/* LEFT COLUMN (7/12): PROBLEM -> HOW OUR SOLUTION SAVES THE MONEY -> 3 REPLACED BILLS */}
+        <div className="lg:col-span-7 surface-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          {/* 1. THE PROBLEM HOOK */}
+          <div className="space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide border"
@@ -97,242 +98,259 @@ export function ExhibitionFoyerSpace({
                 }}
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>SAVES ARTISTS $35–$50 SUBMISSION PORTAL FEES</span>
+                <span>SAVES ARTISTS $35–$50 ENTRY PORTAL FEES</span>
               </span>
             </div>
 
-            {/* Engineer-Bridge Headline */}
-            <h1 className="type-exhibition-title text-2xl sm:text-[2.05rem] leading-[1.13]">
+            <h1 className="type-exhibition-title text-2xl sm:text-[1.92rem] leading-[1.14]">
               Running an art exhibition is like running a physical tech
-              conference—except three disconnected tools cost{" "}
+              conference—except organizers pay{" "}
               <span style={{ color: "var(--accent-brass)" }}>$10,872/year</span>{" "}
-              and one wrong spotlight ruins a{" "}
-              <span style={{ color: "var(--hazard-fg)" }}>$42,000</span>{" "}
-              original.
+              across three disconnected tools because artists, blind judges, and
+              room planners couldn&apos;t share one database.
             </h1>
-
-            <p
-              className="text-xs sm:text-sm leading-relaxed max-w-3xl"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              Every year, <strong>35,000+ university galleries, museums, and artist societies</strong>{" "}
-              juggle open-call voting, confidential artist reserve prices, and
-              physical room layout across three isolated subscriptions and
-              manual spreadsheets. <strong>SalonPact</strong> unifies all three
-              inside one real-time architectural studio powered by{" "}
-              <strong>AWS Amplify Gen 3 &amp; Managed PostgreSQL 17</strong>.
-            </p>
           </div>
 
-          {/* 3-INTO-1 SOFTWARE CONSOLIDATION CARDS (CLICKABLE TO JUMP STRAIGHT IN!) */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="type-section-eyebrow">
-                3 Disconnected Subscriptions Replaced by 1 Unified Studio
+          {/* 2. THE SOLUTION BRIDGE: HOW WE ACTUALLY SAVE THE $10,632/YR & 45 HOURS */}
+          <div
+            className="p-3.5 sm:p-4 rounded-2xl border space-y-2"
+            style={{
+              backgroundColor: "var(--accent-soft)",
+              borderColor: "var(--border-strong)",
+            }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span
+                className="text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1.5"
+                style={{ color: "var(--accent-primary)" }}
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>
+                  Our Solution: How SalonPact Replaces All 3 Bills for $20/mo
+                  ($0 Co-op)
+                </span>
               </span>
               <span
                 className="text-[11px] font-mono-tabular font-semibold"
                 style={{ color: "var(--safe-fg)" }}
               >
-                $10,872/yr → $20/mo ($0 Basic Co-op)
+                0 Per-Seat Fees · 0 CSV Exports · 0 Re-Typing
+              </span>
+            </div>
+
+            <p
+              className="text-xs leading-relaxed"
+              style={{ color: "var(--text-primary)" }}
+            >
+              Instead of paying for 3 separate silos and spending{" "}
+              <strong>45 hours copying spreadsheets</strong> between them,
+              SalonPact stores each artwork{" "}
+              <strong>once inside AWS Amplify Gen 3 Managed PostgreSQL 17</strong>:
+              zero-seat-fee <strong>Better Auth</strong> lets all 145 artists,
+              guest judges, and curators sign into <strong>one flat-rate app</strong>,{" "}
+              <strong>Row-Level Security</strong> hides artist names &amp;
+              secret prices per role at the SQL kernel, and dimensions + paper
+              fragility captured at submission flow{" "}
+              <strong>straight onto the 3D lit wall &amp; crew drill sheet</strong>.
+            </p>
+          </div>
+
+          {/* 3. HOW EACH FEATURE REPLACES ONE PAID SUBSCRIPTION (CHRONOLOGICAL STEP 1 -> 2 -> 3) */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="type-section-eyebrow">
+                Follow One Exhibition Lifecycle — Each Stage Cancels One Legacy
+                Subscription
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {/* Tool 1: CFP / Blind Jury Voting */}
+              {/* Stage 1: Cancel $4,800/yr Submission & Voting Portal */}
               <button
                 type="button"
-                onClick={onEnterBlindSalonAsJuror}
-                className="group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 hover:-translate-y-0.5"
+                onClick={() => onEnterSpace("vault")}
+                className="group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 hover:-translate-y-0.5"
                 style={{
                   backgroundColor: "var(--bg-surface-subtle)",
                   borderColor: "var(--border-subtle)",
                 }}
               >
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <div className="flex items-center justify-between gap-1">
                     <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center border"
+                      className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
                       style={{
                         backgroundColor: "var(--bg-surface)",
-                        borderColor: "var(--border-subtle)",
                         color: "var(--accent-primary)",
                       }}
                     >
-                      <EyeOff className="w-3.5 h-3.5" />
+                      Stage 1 · Intake &amp; Vote
                     </span>
                     <span
-                      className="font-mono-tabular text-[11px] font-semibold line-through opacity-80"
+                      className="font-mono-tabular text-[11px] font-semibold line-through"
                       style={{ color: "var(--hazard-fg)" }}
                     >
                       $4,800/yr
                     </span>
                   </div>
-                  <div className="text-xs font-semibold leading-snug">
-                    1. Blind Contest Voting
-                  </div>
-                  <div
-                    className="text-[11px] font-medium"
-                    style={{ color: "var(--accent-brass)" }}
-                  >
-                    Like a conference CFP portal
+                  <div className="text-xs font-semibold leading-snug pt-0.5">
+                    Cancels Submittable Portal
                   </div>
                   <p
                     className="text-[11px] leading-relaxed"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Replaces <em>Submittable</em> (+$35 artist fees). Auto-recuses{" "}
-                    <strong>2-hop studio friendships</strong> &amp; seals artist
-                    names in SQL.
+                    Artists submit specs once with <strong>$0 portal fees</strong>.
+                    In <strong>Blind Salon</strong>, PG17 `MERGE` auto-recuses
+                    2-hop insider ties &amp; hides names.
                   </p>
                 </div>
                 <span
                   className="text-[11px] font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
                   style={{ color: "var(--accent-primary)" }}
                 >
-                  <span>Try Blind Salon</span>
+                  <span>1. Start at Intake &amp; Vault</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </button>
 
-              {/* Tool 2: Private Pricing & Loan Vault */}
+              {/* Stage 2: Cancel $2,400/yr Pricing & Loan CRM */}
               <button
                 type="button"
-                onClick={() => onEnterSpace("vault")}
-                className="group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 hover:-translate-y-0.5"
+                onClick={onEnterBlindSalonAsJuror}
+                className="group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 hover:-translate-y-0.5"
                 style={{
                   backgroundColor: "var(--bg-surface-subtle)",
                   borderColor: "var(--border-subtle)",
                 }}
               >
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <div className="flex items-center justify-between gap-1">
                     <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center border"
+                      className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
                       style={{
                         backgroundColor: "var(--bg-surface)",
-                        borderColor: "var(--border-subtle)",
                         color: "var(--accent-primary)",
                       }}
                     >
-                      <Layers className="w-3.5 h-3.5" />
+                      Stage 2 · Privacy &amp; Loans
                     </span>
                     <span
-                      className="font-mono-tabular text-[11px] font-semibold line-through opacity-80"
+                      className="font-mono-tabular text-[11px] font-semibold line-through"
                       style={{ color: "var(--hazard-fg)" }}
                     >
                       $2,400/yr
                     </span>
                   </div>
-                  <div className="text-xs font-semibold leading-snug">
-                    2. Pricing &amp; Loan Vault
-                  </div>
-                  <div
-                    className="text-[11px] font-medium"
-                    style={{ color: "var(--accent-brass)" }}
-                  >
-                    Like a sponsor contract CRM
+                  <div className="text-xs font-semibold leading-snug pt-0.5">
+                    Cancels Artlogic Price DB
                   </div>
                   <p
                     className="text-[11px] leading-relaxed"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Replaces <em>Artlogic</em>. Locks secret{" "}
-                    <strong>$18,500 reserves</strong> per role &amp; blocks
-                    double-booking paintings across dates.
+                    Same row holds sealed <strong>$18,500 reserves</strong>{" "}
+                    (unlocked only for Curator &amp; owning Artist) + blocks
+                    overlapping loan dates.
                   </p>
                 </div>
                 <span
                   className="text-[11px] font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
                   style={{ color: "var(--accent-primary)" }}
                 >
-                  <span>Explore 600-Work Vault</span>
+                  <span>2. Test Blind Juror &amp; RLS</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </button>
 
-              {/* Tool 3: Physical Wall, Lighting & Sightline CAD */}
+              {/* Stage 3: Cancel $3,672/yr Room & Lighting CAD + Save 45 Hrs */}
               <button
                 type="button"
                 onClick={() => onEnterSpace("room")}
-                className="group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2.5 hover:-translate-y-0.5"
+                className="group text-left p-3.5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between gap-2 hover:-translate-y-0.5"
                 style={{
                   backgroundColor: "var(--bg-surface-subtle)",
                   borderColor: "var(--border-brass)",
                 }}
               >
-                <div className="space-y-1.5">
+                <div className="space-y-1">
                   <div className="flex items-center justify-between gap-1">
                     <span
-                      className="w-7 h-7 rounded-lg flex items-center justify-center border"
+                      className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md"
                       style={{
-                        backgroundColor: "var(--bg-surface)",
-                        borderColor: "var(--border-brass)",
+                        backgroundColor: "var(--accent-brass-soft)",
                         color: "var(--accent-brass)",
                       }}
                     >
-                      <Frame className="w-3.5 h-3.5" />
+                      Stage 3 · Room &amp; Crew
                     </span>
                     <span
-                      className="font-mono-tabular text-[11px] font-semibold line-through opacity-80"
+                      className="font-mono-tabular text-[11px] font-semibold line-through"
                       style={{ color: "var(--hazard-fg)" }}
                     >
                       $3,672/yr
                     </span>
                   </div>
-                  <div className="text-xs font-semibold leading-snug">
-                    3. Wall, Light &amp; ADA CAD
-                  </div>
-                  <div
-                    className="text-[11px] font-medium"
-                    style={{ color: "var(--accent-brass)" }}
-                  >
-                    Like expo booth &amp; power CAD
+                  <div className="text-xs font-semibold leading-snug pt-0.5">
+                    Cancels Vectorworks CAD
                   </div>
                   <p
                     className="text-[11px] leading-relaxed"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Replaces <em>Vectorworks</em>. Stops{" "}
-                    <strong>spotlight paper bleaching</strong>,{" "}
-                    <strong>43″ wheelchair glare</strong> &amp;{" "}
-                    <strong>&lt;6″ frame collisions</strong>.
+                    Zero CAD re-typing: solves <strong>50-lx paper fade</strong>,{" "}
+                    <strong>43″ wheelchair glare</strong> &amp; prints the{" "}
+                    <strong>1-page crew drill sheet</strong>.
                   </p>
                 </div>
                 <span
                   className="text-[11px] font-semibold inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
                   style={{ color: "var(--accent-primary)" }}
                 >
-                  <span>Step Into Gallery Room</span>
+                  <span>3. Enter 3D Room &amp; Solve</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </button>
             </div>
           </div>
 
-          {/* PRIMARY CTA & ZERO-LOGIN FOOTER */}
+          {/* 4. PRIMARY ACTION BAR */}
           <div
-            className="pt-3 border-t flex flex-wrap items-center justify-between gap-3"
+            className="pt-2.5 border-t flex flex-wrap items-center justify-between gap-3"
             style={{ borderColor: "var(--border-subtle)" }}
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
-                onClick={() => onEnterSpace("room")}
-                className="px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 transition-all cursor-pointer shadow-sm hover:opacity-95"
+                onClick={() => onEnterSpace("vault")}
+                className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer shadow-sm hover:opacity-95"
                 style={{
                   backgroundColor: "var(--accent-primary)",
                   color: "var(--accent-primary-fg)",
                 }}
               >
-                <span>Step Inside the Live Exhibition Room</span>
-                <ArrowRight className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
+                <span>Walk Stage 1 → 3 (Intake to Wall)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onEnterSpace("room")}
+                className="px-4 py-2.5 rounded-2xl text-xs font-semibold inline-flex items-center gap-2 border transition-all cursor-pointer hover:opacity-90"
+                style={{
+                  backgroundColor: "var(--bg-surface-subtle)",
+                  borderColor: "var(--border-brass)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <Frame className="w-3.5 h-3.5" />
+                <span>Jump Straight to 3D Gallery Room</span>
               </button>
 
               <button
                 type="button"
                 onClick={onOpenProofDrawer}
-                className="px-3.5 py-3 rounded-2xl text-xs font-semibold inline-flex items-center gap-2 border transition-all cursor-pointer hover:opacity-90"
+                className="px-3 py-2.5 rounded-2xl text-xs font-semibold inline-flex items-center gap-1.5 border transition-all cursor-pointer hover:opacity-90"
                 style={{
                   backgroundColor: "var(--bg-surface-subtle)",
                   borderColor: "var(--border-subtle)",
@@ -340,7 +358,7 @@ export function ExhibitionFoyerSpace({
                 }}
               >
                 <Database className="w-3.5 h-3.5" />
-                <span>Live PG17 &amp; RLS Wire Ledger</span>
+                <span>PG17 Wire Ledger</span>
               </button>
             </div>
 
@@ -352,14 +370,12 @@ export function ExhibitionFoyerSpace({
                 className="w-3.5 h-3.5 shrink-0"
                 style={{ color: "var(--safe-fg)" }}
               />
-              <span>
-                No login required · 1-click Better Auth roles in top bar
-              </span>
+              <span>Zero login wall · 1-click Better Auth roles above</span>
             </div>
           </div>
         </div>
 
-        {/* RIGHT COLUMN (5/12): LIVE ARCHITECTURAL ROOM WINDOW & HARD ROI METRICS */}
+        {/* RIGHT COLUMN (5/12): LIVE ARCHITECTURAL ROOM WINDOW & NET SAVINGS PROOF */}
         <div className="lg:col-span-5 flex flex-col justify-between gap-4">
           {/* Interactive Live Preview Window into North Limestone Gallery */}
           <div
@@ -386,7 +402,7 @@ export function ExhibitionFoyerSpace({
                   }}
                 />
                 <span className="type-section-eyebrow">
-                  Live North Limestone Gallery Preview
+                  Live Stage 3 Twin · North Limestone Gallery
                 </span>
               </div>
               <span
@@ -582,7 +598,6 @@ export function ExhibitionFoyerSpace({
                     ry={52}
                     fill="rgba(0,0,0,0.22)"
                   />
-                  {/* Gaze Cone up toward No. 01 */}
                   <polygon
                     points="20,-1010 -340,-1820 310,-1680"
                     fill="var(--accent-brass)"
@@ -641,7 +656,7 @@ export function ExhibitionFoyerSpace({
                     color: "var(--accent-primary-fg)",
                   }}
                 >
-                  <span>Click to Step Inside &amp; Fix Live</span>
+                  <span>Open Live 3D Gallery Room</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
@@ -658,12 +673,12 @@ export function ExhibitionFoyerSpace({
                 />
                 <span>
                   {luxIssueCount + heightIssueCount > 0
-                    ? `${luxIssueCount} light-fade & ${heightIssueCount} wheelchair sightline issues ready to harmonize`
+                    ? `Specs from intake catch ${luxIssueCount} fade & ${heightIssueCount} wheelchair glare risks before drilling`
                     : "All 14 works harmonized for conservation & wheelchair comfort"}
                 </span>
               </span>
               <span className="font-mono-tabular font-semibold">
-                14 Wall Works · 600 Vault
+                14 Wall · 600 Vault
               </span>
             </div>
           </div>
@@ -671,7 +686,7 @@ export function ExhibitionFoyerSpace({
           {/* 3-Metric Hard Economic Impact Strip */}
           <div className="grid grid-cols-3 gap-2.5">
             <div className="surface-card rounded-2xl p-3.5">
-              <div className="type-section-eyebrow">Organizer Savings</div>
+              <div className="type-section-eyebrow">3 Bills → 1 App</div>
               <div
                 className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5"
                 style={{ color: "var(--safe-fg)" }}
@@ -682,12 +697,12 @@ export function ExhibitionFoyerSpace({
                 className="text-[11px] mt-0.5"
                 style={{ color: "var(--text-muted)" }}
               >
-                3 tools → 1 flat $20/mo app
+                $10,872 → $20/mo flat
               </div>
             </div>
 
             <div className="surface-card rounded-2xl p-3.5">
-              <div className="type-section-eyebrow">Prep Time Saved</div>
+              <div className="type-section-eyebrow">Zero Re-Entry</div>
               <div className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5 flex items-baseline gap-1">
                 <span>45 hrs</span>
                 <Clock
@@ -699,12 +714,12 @@ export function ExhibitionFoyerSpace({
                 className="text-[11px] mt-0.5"
                 style={{ color: "var(--text-muted)" }}
               >
-                Per show · &lt;9ms SQL hang
+                Saved per show (&lt;9ms SQL)
               </div>
             </div>
 
             <div className="surface-card rounded-2xl p-3.5">
-              <div className="type-section-eyebrow">Artist Protection</div>
+              <div className="type-section-eyebrow">145 Users / $0 Tax</div>
               <div
                 className="font-editorial text-xl sm:text-2xl font-semibold mt-0.5"
                 style={{ color: "var(--accent-brass)" }}
